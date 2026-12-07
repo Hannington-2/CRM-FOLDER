@@ -1,7 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nairobi-forensics-crm",
+  "account_id": "75980e2558339419e6d9343547f793c3",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "reciept.site",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true
   },
