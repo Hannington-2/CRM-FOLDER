@@ -39,6 +39,25 @@ export const NotificationProvider = ({ children }) => {
         }, 6000);
     }, []);
 
+    useEffect(() => {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get('notification_opened') !== '1') return;
+
+        url.searchParams.delete('notification_opened');
+        window.history.replaceState(
+            window.history.state,
+            '',
+            `${url.pathname}${url.search}${url.hash}`
+        );
+        window.setTimeout(() => {
+            showToast({
+                type: 'ui_success',
+                title: 'Notification opened',
+                message: 'You opened the page linked to this notification.'
+            });
+        }, 0);
+    }, [showToast]);
+
     const playSound = useCallback(() => {
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();

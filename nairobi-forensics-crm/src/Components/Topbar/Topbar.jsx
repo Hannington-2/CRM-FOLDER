@@ -3,7 +3,6 @@ import { FaBars, FaSearch } from 'react-icons/fa';
 import { useAuth } from '../../context/AuthContext';
 import NotificationBell from '../Notifications/NotificationBell';
 import PushPermissionPrompt from '../Notifications/PushPermissionPrompt';
-import InstallAppPrompt from '../Notifications/InstallAppPrompt';
 import './Topbar.css';
 
 const Topbar = ({ onMenuClick }) => {
@@ -32,7 +31,6 @@ const Topbar = ({ onMenuClick }) => {
                 </div>
             </header>
 
-            <InstallAppPrompt />
             <PushPermissionPrompt />
         </>
     );

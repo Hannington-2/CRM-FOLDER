@@ -7,8 +7,15 @@ import './InstallAppPrompt.css';
 const InstallAppPrompt = () => {
     const [show, setShow] = useState(false);
     const [deferredPrompt, setDeferredPrompt] = useState(null);
-    const [isIOS, setIsIOS] = useState(false);
-    const [isInstalled, setIsInstalled] = useState(false);
+    const isIOS =
+        (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) &&
+        !window.MSStream;
+    const [isInstalled, setIsInstalled] = useState(
+        () =>
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true
+    );
     const [installing, setInstalling] = useState(false);
     const { showToast } = useNotifications();
 
@@ -19,14 +26,7 @@ const InstallAppPrompt = () => {
         const standalone =
             window.matchMedia('(display-mode: standalone)').matches ||
             window.navigator.standalone === true;
-        if (standalone) {
-            setIsInstalled(true);
-            return;
-        }
-
-        // Detect iOS (uses manual install, no native prompt)
-        const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-        setIsIOS(ios);
+        if (standalone) return;
 
         // Check if dismissed recently (only 3 days)
         const dismissed = localStorage.getItem('install_prompt_dismissed_v4');
@@ -37,10 +37,6 @@ const InstallAppPrompt = () => {
             console.log(' beforeinstallprompt fired! App is installable.');
             e.preventDefault(); // Prevent Chrome's mini-infobar
             setDeferredPrompt(e);
-            // Show our custom prompt in sync with the notification prompt
-            if (!recentlyDismissed) {
-                promptTimer = window.setTimeout(() => setShow(true), 3000);
-            }
         };
         window.addEventListener('beforeinstallprompt', beforeInstallHandler);
 
@@ -50,8 +46,18 @@ const InstallAppPrompt = () => {
             setIsInstalled(true);
             setShow(false);
             setDeferredPrompt(null);
+            showToast({
+                type: 'ui_success',
+                title: 'App installed',
+                message: 'Nairobi Forensics CRM is installed on this device.'
+            });
         };
         window.addEventListener('appinstalled', installedHandler);
+
+        // Show manual installation instructions when the browser has no native prompt.
+        if (!recentlyDismissed) {
+            promptTimer = window.setTimeout(() => setShow(true), 3000);
+        }
 
         return () => {
             if (promptTimer) {
@@ -60,7 +66,7 @@ const InstallAppPrompt = () => {
             window.removeEventListener('beforeinstallprompt', beforeInstallHandler);
             window.removeEventListener('appinstalled', installedHandler);
         };
-    }, []);
+    }, [showToast]);
 
     const handleInstallClick = async () => {
         // iOS: no native prompt — show native OS instructions
@@ -91,6 +97,11 @@ const InstallAppPrompt = () => {
                 }
             } catch (err) {
                 console.error('Install error:', err);
+                showToast({
+                    type: 'ui_error',
+                    title: 'Install failed',
+                    message: err.message || 'The app could not be installed. Please try again.'
+                });
             } finally {
                 setInstalling(false);
                 setDeferredPrompt(null);
@@ -98,12 +109,11 @@ const InstallAppPrompt = () => {
             return;
         }
 
-        // No native prompt available yet (Chrome hasn't fired the event)
-        // Tell the user to look in the browser — without a wall of text
+        setShow(false);
         showToast({
             type: 'ui_info',
-            title: 'Install prompt unavailable',
-            message: 'Use the browser menu to install the app, or refresh and try again shortly.'
+            title: 'Install from your browser menu',
+            message: 'Open the browser menu and choose “Install app” or “Add to Home Screen”.'
         });
     };
 
@@ -131,7 +141,13 @@ const InstallAppPrompt = () => {
                     </div>
                     <div className="nf-install-body">
                         <h4>Install the app</h4>
-                        <p>Get faster access and instant notifications.</p>
+                        <p>
+                            {isIOS
+                                ? 'Tap Share, choose “Add to Home Screen”, then tap Add.'
+                                : deferredPrompt
+                                    ? 'Get faster access and instant notifications.'
+                                    : 'Open your browser menu to install or add this app to your home screen.'}
+                        </p>
                     </div>
                 </div>
 

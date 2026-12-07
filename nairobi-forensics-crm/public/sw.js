@@ -1,7 +1,6 @@
 // frontend/public/sw.js
-/* eslint-disable no-restricted-globals */
 
-const CACHE_NAME = 'nf-crm-v3';
+const CACHE_NAME = 'nf-crm-v4';
 
 // ===== INSTALL =====
 self.addEventListener('install', () => {
@@ -134,7 +133,19 @@ self.addEventListener('notificationclick', (event) => {
     event.notification.close();
 
     const urlToOpen = event.notification.data?.url || '/dashboard';
-    const fullUrl = new URL(urlToOpen, self.location.origin).href;
+    let targetUrl = new URL('/dashboard', self.location.origin);
+
+    try {
+        const requestedUrl = new URL(urlToOpen, self.location.origin);
+        if (requestedUrl.origin === self.location.origin) {
+            targetUrl = requestedUrl;
+        }
+    } catch (err) {
+        console.error('[SW] Invalid notification URL:', err);
+    }
+
+    targetUrl.searchParams.set('notification_opened', '1');
+    const fullUrl = targetUrl.href;
 
     event.waitUntil(
         self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {

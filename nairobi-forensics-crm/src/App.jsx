@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute';
 import Nav from './Components/Navigation/nav';
+import InstallAppPrompt from './Components/Notifications/InstallAppPrompt';
 import Home from './Pages/home/home';
 import Login from './Pages/Login/login';
 import Register from './Pages/Register/register';
@@ -23,6 +24,7 @@ function App() {
     <AuthProvider>
       <NotificationProvider>
         <Router>
+          <InstallAppPrompt />
           <Routes>
             <Route path="/" element={<><Nav /><Home /></>} />
             <Route path="/login" element={<Login />} />

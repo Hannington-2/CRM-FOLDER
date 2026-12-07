@@ -53,7 +53,8 @@ const NotificationBell = () => {
         markAsRead,
         markAllAsRead,
         deleteNotification,
-        clearAll
+        clearAll,
+        showToast
     } = useNotifications();
 
     useEffect(() => {
@@ -71,6 +72,11 @@ const NotificationBell = () => {
         if (n.link) {
             navigate(n.link);
             setOpen(false);
+            showToast({
+                type: 'ui_success',
+                title: 'Notification opened',
+                message: 'The linked CRM page has opened.'
+            });
         }
     };
 

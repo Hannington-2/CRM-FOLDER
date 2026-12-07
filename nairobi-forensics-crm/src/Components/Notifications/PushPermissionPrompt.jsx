@@ -3,9 +3,11 @@ import { useState, useEffect } from 'react';
 import { FaBell, FaTimes, FaCheck } from 'react-icons/fa';
 import {
     getPermissionState,
+    isPushSupported,
     requestNotificationPermission,
     subscribeToPush
 } from '../../utils/pushNotifications';
+import { useNotifications } from '../../context/NotificationContext';
 import './PushPermissionPrompt.css';
 
 const PushPermissionPrompt = () => {
@@ -13,28 +15,42 @@ const PushPermissionPrompt = () => {
     const [loading, setLoading] = useState(false);
     const [done, setDone] = useState(false);
     const [error, setError] = useState('');
+    const { showToast } = useNotifications();
 
     useEffect(() => {
         let promptTimer = null;
+        let cancelled = false;
 
         const permission = getPermissionState();
         const dismissed = localStorage.getItem('push_prompt_dismissed_v7');
 
         console.log(' Initial permission:', permission);
 
-        // Already granted → nothing to do
-        if (permission === 'granted') return;
-
         // Denied (browser blocked) → don't show anything
         // (the user must reset in browser settings themselves)
-        if (permission === 'denied') return;
+        if (!isPushSupported() || permission === 'denied') return;
 
-        // Default → show the prompt at the same time as the install prompt
-        if (!dismissed) {
+        const schedulePrompt = () => {
+            if (dismissed || cancelled) return;
             promptTimer = window.setTimeout(() => setShow(true), 3000);
+        };
+
+        if (permission === 'granted') {
+            navigator.serviceWorker.getRegistration()
+                .then(registration => registration?.pushManager.getSubscription() ?? null)
+                .then(subscription => {
+                    if (!subscription) schedulePrompt();
+                })
+                .catch(err => {
+                    console.error('Could not check the push subscription:', err);
+                    schedulePrompt();
+                });
+        } else {
+            schedulePrompt();
         }
 
         return () => {
+            cancelled = true;
             if (promptTimer) {
                 window.clearTimeout(promptTimer);
             }
@@ -55,6 +71,11 @@ const PushPermissionPrompt = () => {
                 // 2. Browser said yes — subscribe + save to backend
                 await subscribeToPush();
                 setDone(true);
+                showToast({
+                    type: 'ui_success',
+                    title: 'Notifications enabled',
+                    message: 'Push notifications are active on this device.'
+                });
                 setTimeout(() => setShow(false), 2500);
             } else {
                 // User clicked Block or closed the dialog — just close quietly
