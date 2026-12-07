@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { FaDownload, FaTimes, FaMobileAlt, FaSpinner } from 'react-icons/fa';
 import { useNotifications } from '../../context/NotificationContext';
+import { useAuth } from '../../context/AuthContext';
 import './InstallAppPrompt.css';
 
 const InstallAppPrompt = () => {
@@ -18,6 +19,7 @@ const InstallAppPrompt = () => {
     );
     const [installing, setInstalling] = useState(false);
     const { showToast } = useNotifications();
+    const { isAuthenticated } = useAuth();
 
     useEffect(() => {
         let promptTimer = null;
@@ -55,7 +57,7 @@ const InstallAppPrompt = () => {
         window.addEventListener('appinstalled', installedHandler);
 
         // Show manual installation instructions when the browser has no native prompt.
-        if (!recentlyDismissed) {
+        if (isAuthenticated && !recentlyDismissed) {
             promptTimer = window.setTimeout(() => setShow(true), 3000);
         }
 
@@ -66,7 +68,7 @@ const InstallAppPrompt = () => {
             window.removeEventListener('beforeinstallprompt', beforeInstallHandler);
             window.removeEventListener('appinstalled', installedHandler);
         };
-    }, [showToast]);
+    }, [isAuthenticated, showToast]);
 
     const handleInstallClick = async () => {
         // iOS: no native prompt — show native OS instructions
@@ -122,7 +124,7 @@ const InstallAppPrompt = () => {
         setShow(false);
     };
 
-    if (!show || isInstalled) return null;
+    if (!show || isInstalled || !isAuthenticated) return null;
 
     return (
         <div className="nf-install-card">
