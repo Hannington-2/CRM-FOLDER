@@ -44,6 +44,7 @@ const app = express();
 const server = http.createServer(app);
 
 // ===== ALLOWED ORIGINS =====
+const frontendOrigin = process.env.FRONTEND_URL?.trim().replace(/\/+$/, '');
 const ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://localhost:3000',
@@ -51,7 +52,8 @@ const ALLOWED_ORIGINS = [
     'http://localhost:5174',
     'http://127.0.0.1:4173',
     'http://192.168.1.118:5173',
-    'https://receiptapp-delta.vercel.app'
+    'https://receiptapp-delta.vercel.app',
+    ...(frontendOrigin ? [frontendOrigin] : [])
 ];
 
 // ===== SOCKET.IO =====
