@@ -53,6 +53,7 @@ const ALLOWED_ORIGINS = [
     'http://127.0.0.1:4173',
     'http://192.168.1.118:5173',
     'https://receiptapp-delta.vercel.app',
+    'https://nairobi-forensics-crm.forensicsnbi.workers.dev',
     ...(frontendOrigin ? [frontendOrigin] : [])
 ];
 
