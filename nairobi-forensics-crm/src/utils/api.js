@@ -67,7 +67,7 @@ export const publicFetch = async (endpoint, options = {}) => {
     const config = {
         method,
         headers,
-        credentials: 'include'    // ← still needed to set/receive cookies
+        credentials: 'include'    
     };
 
     if (options.body) {

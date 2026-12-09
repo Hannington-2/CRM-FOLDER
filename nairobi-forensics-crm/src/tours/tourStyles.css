@@ -1,5 +1,4 @@
 /* tourStyles.css */
-/* Override driver.js default theme to match Nairobi Forensics branding */
 
 .driver-popover {
     font-family: 'Montserrat', sans-serif !important;
@@ -7,7 +6,7 @@
     border-radius: 14px !important;
     padding: 24px !important;
     box-shadow: 0 25px 70px rgba(5, 10, 48, 0.35) !important;
-    max-width: 400px !important;
+    max-width: 550px !important;
 }
 
 .driver-popover-title {

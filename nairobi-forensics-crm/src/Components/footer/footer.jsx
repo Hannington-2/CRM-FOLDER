@@ -19,21 +19,21 @@ const Footer = () => {
         <div className="footer-right">
           <span className="developed-by">
             <FaCode className="icon" /> Product developed & managed by 
-            <a href="https://vectalogixsoftwares.vercel.app/" target="_blank" rel="noopener noreferrer" className="brand-link">
+            <a href="https://vectalogix.com/" target="_blank" rel="noopener noreferrer" className="brand-link">
               Vectalogix Softwares
             </a>
           </span>
           
           <div className="contact-links">
-            <a href="mailto:support@vectalogix.com" title="Email Support">
+            {/* <a href="mailto:support@vectalogix.com" title="Email Support">
               <FaEnvelope /> support@vectalogix.com
-            </a>
-            <a href="tel:0742091562" title="Call Support">
+            </a> */}
+            {/* <a href="tel:0742091562" title="Call Support">
               <FaPhoneAlt /> 0742091562
-            </a>
-            <a href="https://vectalogixsoftwares.vercel.app/" target="_blank" rel="noopener noreferrer" title="Visit Website">
+            </a> */}
+            {/* <a href="https://vectalogix.com/" target="_blank" rel="noopener noreferrer" title="Visit Website">
               <FaGlobe /> Website
-            </a>
+            </a> */}
           </div>
         </div>
 

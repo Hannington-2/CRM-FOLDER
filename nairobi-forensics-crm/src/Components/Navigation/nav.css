@@ -3,8 +3,8 @@
 
 :root {
     /* Brand Colors extracted from Nairobi Forensics Logo */
-    --brand-navy: #050A30;    /* The main dark blue from the logo */
-    --brand-red: #D32F2F;     /* The bright red from the squares and tagline */
+    --brand-navy: #0b153b;    /* The main dark blue from the logo */
+    --brand-red: var(--brand-accent);
     --brand-green: #006400;   /* The green from the squares */
     --brand-black: #1A1A1A;   /* The black from the squares */
     

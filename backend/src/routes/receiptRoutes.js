@@ -19,3 +19,4 @@ router.route('/:id')
     .get(getReceiptById);
 
 module.exports = router;
+// backend/src/routes/receiptRoutes.js

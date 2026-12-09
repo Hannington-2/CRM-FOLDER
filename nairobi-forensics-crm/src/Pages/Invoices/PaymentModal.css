@@ -93,9 +93,13 @@
 
 /* ===== SUCCESS SCREEN ===== */
 .payment-success-modal {
-    max-width: 480px;
+    width: 100%;
+    max-width: min(480px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
     text-align: center;
-    padding: 40px 32px 28px;
+    padding: clamp(20px, 5vw, 40px) clamp(16px, 6vw, 32px) 24px;
+    overscroll-behavior: contain;
     animation: successSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -143,12 +147,12 @@
 }
 
 .success-subtitle strong {
-    color: #050A30;
+    color: var(--brand-navy);
     font-family: 'JetBrains Mono', monospace;
 }
 
 .success-amount-block {
-    background: linear-gradient(135deg, #050A30 0%, #1a2470 100%);
+    background: linear-gradient(135deg, var(--brand-navy) 0%, #1a2b61 100%);
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 20px;
@@ -162,7 +166,7 @@
     position: absolute;
     left: 0; right: 0; bottom: 0;
     height: 4px;
-    background: #10b981;
+    background: var(--brand-accent);
 }
 
 .success-label {
@@ -177,10 +181,11 @@
 
 .success-amount {
     display: block;
-    font-size: 1.9rem;
+    font-size: clamp(1.2rem, 6vw, 1.9rem);
     font-weight: 800;
     font-family: 'JetBrains Mono', monospace;
     letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
 }
 
 .success-receipt-info {
@@ -197,12 +202,17 @@
     padding: 6px 0;
     font-size: 0.85rem;
     color: #6b7280;
+    gap: 8px;
+    min-width: 0;
 }
 
 .receipt-info-row strong {
     color: #111827;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
 
 .success-download-hint {
@@ -259,12 +269,12 @@
 }
 
 .btn-download-receipt {
-    background: #10b981;
+    background: var(--brand-accent);
     color: #fff;
 }
 
 .btn-download-receipt:hover:not(:disabled) {
-    background: #059669;
+    background: var(--brand-accent-hover);
     transform: translateY(-1px);
     box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
 }
@@ -279,7 +289,7 @@
     padding: 13px;
     border-radius: 8px;
     border: none;
-    background: #050A30;
+    background: var(--brand-navy);
     color: #fff;
     font-family: inherit;
     font-size: 0.9rem;
@@ -304,7 +314,19 @@
     .success-actions {
         flex-direction: column;
     }
-    .success-amount {
-        font-size: 1.5rem;
+
+    .success-receipt-info {
+        padding-inline: 12px;
+    }
+
+    .success-download-hint {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .btn-view-receipt,
+    .btn-download-receipt,
+    .btn-done {
+        min-height: 44px;
     }
 }

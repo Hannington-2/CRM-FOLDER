@@ -21,14 +21,14 @@ export const connectSocket = (userId) => {
 
     socket = io(SOCKET_URL, {
         transports: ['websocket', 'polling'],
-        withCredentials: true,           // ← Send cookies in handshake
+        withCredentials: true,           
         reconnection: true,
         reconnectionDelay: 1000,
         reconnectionAttempts: 10
     });
 
     socket.on('connect', () => {
-        console.log('🔌 Socket connected (authenticated via cookie)');
+        console.log(' Socket connected (authenticated via cookie)');
         // Legacy register — server now auto-registers from cookie
         if (userId) socket.emit('register', String(userId));
     });

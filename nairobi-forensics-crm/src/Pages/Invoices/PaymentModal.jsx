@@ -70,10 +70,7 @@ const PaymentModal = ({ invoice, onClose, onSuccess }) => {
         if (!receiptData?._id) return;
         setDownloading(true);
         try {
-            await downloadPDF(
-                `/receipts/${receiptData._id}/pdf`,
-                `${receiptData.receiptNumber || 'receipt'}.pdf`
-            );
+            await downloadPDF(`/receipts/${receiptData._id}/pdf`);
         } finally {
             setDownloading(false);
         }

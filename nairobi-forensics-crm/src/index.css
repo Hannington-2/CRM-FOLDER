@@ -5,9 +5,15 @@
 }
 
 :root {
+  --brand-navy: #0b153b;
+  --brand-accent: #087454;
+  --brand-accent-hover: #065b43;
+  --brand-red: var(--brand-accent);
+  --brand-danger: #c62828;
+  --page-background: #f4f6fa;
   font-family: 'Montserrat', sans-serif;
   color: #1f2937;
-  background: #f4f6fa;
+  background: var(--page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -27,7 +33,7 @@ body {
   min-width: 0;
   overflow-x: hidden;
   font-family: 'Montserrat', sans-serif;
-  background: #f4f6fa;
+  background: var(--page-background);
   color: #1f2937;
 }
 
@@ -61,8 +67,42 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(211, 47, 47, 0.45);
+  outline: 3px solid rgba(8, 116, 84, 0.45);
   outline-offset: 2px;
+}
+
+/* Keep primary actions consistent with the brand across all dashboard pages. */
+#root .dashboard-main .btn-primary,
+#root .dashboard-main .btn-primary-sm,
+#root .btn-login,
+#root .nav-link-primary,
+#root .welcome-btn.primary {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #fff;
+}
+
+#root .dashboard-main .btn-primary:hover:not(:disabled),
+#root .dashboard-main .btn-primary-sm:hover,
+#root .btn-login:hover,
+#root .nav-link-primary:hover,
+#root .welcome-btn.primary:hover {
+  background-color: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+}
+
+#root .sidebar .nav-item.active {
+  background: rgba(8, 116, 84, 0.2);
+  border-left-color: var(--brand-accent);
+}
+
+#root .sidebar .user-avatar {
+  background: var(--brand-accent);
+}
+
+a:not([class]) {
+  color: var(--brand-accent-hover);
+  text-underline-offset: 0.2em;
 }
 
 @media (prefers-reduced-motion: reduce) {

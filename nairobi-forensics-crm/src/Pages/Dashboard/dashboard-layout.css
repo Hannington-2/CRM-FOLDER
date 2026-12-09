@@ -18,9 +18,10 @@
 
 .dashboard-main > :not(.topbar) {
     width: 100%;
-    max-width: 2400px;
+    max-width: 1920px;
     margin-inline: auto;
     flex: 1 0 auto;
+    padding-inline: clamp(16px, 2vw, 40px);
 }
 
 @media (max-width: 900px) {

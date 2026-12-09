@@ -11,7 +11,7 @@
 
 /* ===== WELCOME BANNER ===== */
 .welcome-banner {
-    background: linear-gradient(135deg, #050A30 0%, #1a2470 100%);
+    background: linear-gradient(135deg, var(--brand-navy) 0%, #1a2b61 100%);
     color: #fff;
     border-radius: 14px;
     padding: 28px 32px;
@@ -71,12 +71,12 @@
 }
 
 .welcome-btn.primary {
-    background: #D32F2F;
+    background: var(--brand-accent);
     color: #fff;
 }
 
 .welcome-btn.primary:hover {
-    background: #b02525;
+    background: var(--brand-accent-hover);
     transform: translateY(-1px);
 }
 
@@ -292,8 +292,8 @@
 }
 
 .panel-action:hover {
-    color: #D32F2F;
-    background: #fef2f2;
+    color: var(--brand-accent-hover);
+    background: #e8f5f0;
 }
 
 /* ===== COLLECTION PROGRESS ===== */
@@ -529,7 +529,7 @@
 }
 
 .btn-primary-sm {
-    background: #D32F2F;
+    background: var(--brand-accent);
     color: #fff;
     border: none;
     padding: 8px 16px;
@@ -545,7 +545,7 @@
 }
 
 .btn-primary-sm:hover {
-    background: #b02525;
+    background: var(--brand-accent-hover);
 }
 
 /* ===== RESPONSIVE ===== */

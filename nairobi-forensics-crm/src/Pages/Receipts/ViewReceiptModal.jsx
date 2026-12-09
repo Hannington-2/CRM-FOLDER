@@ -56,10 +56,7 @@ const ViewReceiptModal = ({ receiptId, onClose }) => {
         if (!receipt) return;
         setDownloading(true);
         try {
-            await downloadPDF(
-                `/receipts/${receiptId}/pdf`,
-                `${receipt.receiptNumber || 'receipt'}.pdf`
-            );
+            await downloadPDF(`/receipts/${receiptId}/pdf`);
             showToast({ type: 'ui_success', title: 'Download ready', message: 'Your receipt PDF has been downloaded.' });
         } catch (err) {
             showToast({ type: 'ui_error', title: 'Download failed', message: err.message });

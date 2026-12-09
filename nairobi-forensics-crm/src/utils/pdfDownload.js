@@ -3,10 +3,10 @@ import { getApiUrl } from './apiConfig';
 
 /**
  * Fetch a PDF from the backend using cookie auth.
- * Returns a Blob. Throws a descriptive Error on any failure.
+ * Returns the PDF blob and optional server-provided filename.
  *
  * @param {string} endpoint - e.g. '/receipts/abc123/pdf'
- * @returns {Promise<Blob>} - the PDF blob
+ * @returns {Promise<{blob: Blob, filename?: string}>}
  */
 const fetchPdfBlob = async (endpoint) => {
     let response;
@@ -54,20 +54,25 @@ const fetchPdfBlob = async (endpoint) => {
         throw new Error(serverMessage);
     }
 
+    const disposition = response.headers.get('content-disposition') || '';
+    const quotedFilename = disposition.match(/filename="([^"]+)"/i);
+    const unquotedFilename = disposition.match(/filename=([^;]+)/i);
+    const filename = quotedFilename?.[1] || unquotedFilename?.[1]?.trim();
+
     // Verify the response is actually a PDF
     const contentType = response.headers.get('content-type') || '';
     const blob = await response.blob();
 
     // Content-Type check
     if (contentType.includes('pdf')) {
-        return blob;
+        return { blob, filename };
     }
 
     // Fallback: check the magic bytes (%PDF at the start of the blob)
     // Some proxies strip the Content-Type header, so this is a safety net.
     const header = await blob.slice(0, 5).text();
     if (header === '%PDF-') {
-        return blob;
+        return { blob, filename };
     }
 
     // Not a PDF — probably an HTML error page or JSON
@@ -83,7 +88,7 @@ const fetchPdfBlob = async (endpoint) => {
  * Download a PDF (triggers a browser file save).
  *
  * @param {string} endpoint - e.g. '/receipts/abc123/pdf'
- * @param {string} filename - e.g. 'REC-001.pdf'
+ * @param {string} [filename] - optional filename override
  * @param {Function} [onStart] - optional callback fired before download
  * @param {Function} [onFinish] - optional callback fired after download (success or fail)
  * @returns {Promise<void>}
@@ -93,12 +98,12 @@ export const downloadPDF = async (endpoint, filename, onStart, onFinish) => {
     if (onStart) onStart();
 
     try {
-        const blob = await fetchPdfBlob(endpoint);
+        const { blob, filename: serverFilename } = await fetchPdfBlob(endpoint);
         const url = window.URL.createObjectURL(blob);
 
         const link = document.createElement('a');
         link.href = url;
-        link.download = filename || 'document.pdf';
+        link.download = filename || serverFilename || 'document.pdf';
         link.style.display = 'none';
 
         document.body.appendChild(link);
@@ -124,7 +129,7 @@ export const downloadPDF = async (endpoint, filename, onStart, onFinish) => {
  */
 export const viewPDF = async (endpoint) => {
     try {
-        const blob = await fetchPdfBlob(endpoint);
+        const { blob } = await fetchPdfBlob(endpoint);
         const url = window.URL.createObjectURL(blob);
 
         const newTab = window.open(url, '_blank');
@@ -151,7 +156,7 @@ export const viewPDF = async (endpoint) => {
  */
 export const printPDF = async (endpoint) => {
     try {
-        const blob = await fetchPdfBlob(endpoint);
+        const { blob } = await fetchPdfBlob(endpoint);
         const url = window.URL.createObjectURL(blob);
 
         const printWindow = window.open(url, '_blank');

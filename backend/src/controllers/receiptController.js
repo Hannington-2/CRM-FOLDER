@@ -1,5 +1,6 @@
+// backend/src/controllers/receiptController.js
 const Receipt = require('../models/Receipt');
-const { generateReceiptPDF } = require('../services/pdfService');
+const { generateReceiptPDF, getReceiptFilename } = require('../services/pdfService');
 
 // @desc    Get all receipts
 // @route   GET /api/receipts
@@ -44,17 +45,19 @@ exports.downloadReceiptPDF = async (req, res) => {
 
         if (!receipt) return res.status(404).json({ message: 'Receipt not found' });
 
+        const filename = getReceiptFilename(receipt, receipt.client);
         const doc = generateReceiptPDF(
             receipt,
             receipt.payment,
             receipt.invoice,
-            receipt.client
+            receipt.client,
+            { stampedAt: new Date() }
         );
 
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader(
             'Content-Disposition',
-            `inline; filename="${receipt.receiptNumber}.pdf"`
+            `attachment; filename="${filename}"`
         );
 
         doc.pipe(res);
@@ -62,5 +65,5 @@ exports.downloadReceiptPDF = async (req, res) => {
     } catch (error) {
         console.error('PDF generation failed:', error);
         res.status(500).json({ message: 'Failed to generate PDF' });
+    }
 };
-}

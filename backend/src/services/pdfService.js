@@ -54,20 +54,25 @@ const formatDateTime = (date) => {
     return `${formatDate(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
 };
 
+// Sanitizes client name for safe PDF download filenames
+const getReceiptFilename = (receipt, client) => {
+    const rawClientName = (client?.name || 'Client').trim();
+    const safeClientName = rawClientName
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim() || 'Client';
+
+    return `${safeClientName}.pdf`;
+};
+
 // ============ FIND LOGO ============
-// Looks for the logo in multiple locations (PNG or WebP)
 const findLogo = () => {
     const candidates = [
-        // Backend public folder
         path.join(__dirname, '../../public/logo.png'),
         path.join(__dirname, '../../public/Nairobi-Forensics-LLP-Logo.png'),
         path.join(__dirname, '../../public/Nairobi-Forensics-LLP-Logo.webp'),
-        
-        // Frontend public folder (fallback if backend doesn't have it)
         path.join(__dirname, '../../../nairobi-forensics-crm/public/logo.png'),
         path.join(__dirname, '../../../nairobi-forensics-crm/public/Nairobi-Forensics-LLP-Logo.webp'),
-        
-        // Square icons as last resort
         path.join(__dirname, '../../public/icons/icon-512.png'),
         path.join(__dirname, '../../../nairobi-forensics-crm/public/icons/icon-512.png')
     ];
@@ -81,14 +86,56 @@ const findLogo = () => {
     return null;
 };
 
+// ============ RECEIPT STAMP ============
+const drawReceiptStamp = (doc, receipt, options = {}) => {
+    // Always uses the system date when the stamp is generated
+    const stampedDate = options.stampedAt ? new Date(options.stampedAt) : new Date();
+    const formattedStampDate = formatDate(stampedDate); // DD/MM/YYYY
+    const receiptLabel = options.receiptName || receipt?.receiptNumber || 'RECEIPT';
+
+    const cx = 465;
+    const cy = 635;
+    const outerR = 66;
+    const innerR = 54;
+
+    doc.save();
+    doc.translate(cx, cy);
+    doc.rotate(-8);
+    doc.fillOpacity(0.88);
+    doc.strokeOpacity(0.88);
+
+    const stampBlue = '#1B3FA0';
+    const stampRed = '#C62828';
+
+    // Outer & inner circles
+    doc.lineWidth(2).strokeColor(stampBlue).circle(0, 0, outerR).stroke();
+    doc.lineWidth(1).strokeColor(stampBlue).circle(0, 0, innerR).stroke();
+
+    // Top & bottom stamp text (no client name)
+    doc.font('Helvetica-Bold').fontSize(6).fillColor(stampBlue);
+    doc.text('NAIROBI FORENSICS LLP', -46, -43, { width: 92, align: 'center' });
+    doc.text('P.O. BOX 3672 - 00506,', -44, 33, { width: 88, align: 'center' });
+    doc.text('NAIROBI', -44, 41, { width: 88, align: 'center' });
+
+    // Center: Receipt No., System Stamp Date, Tel
+    doc.font('Helvetica-Bold').fontSize(6.5).fillColor(stampBlue);
+    doc.text(receiptLabel, -44, -20, { width: 88, align: 'center', ellipsis: true });
+
+    doc.font('Helvetica-Bold').fontSize(8).fillColor(stampRed);
+    doc.text(formattedStampDate, -44, -7, { width: 88, align: 'center' });
+
+    doc.font('Helvetica-Bold').fontSize(6).fillColor(stampBlue);
+    doc.text('TEL: 0713 416 426', -44, 9, { width: 88, align: 'center' });
+
+    doc.restore();
+};
+
 // ============ SHARED HEADER ============
 const drawHeader = (doc, documentType, subtitle = null) => {
     const logoPath = findLogo();
 
-    // Left side: the logo
     if (logoPath) {
         try {
-            // Place the logo at the top-left, keeping aspect ratio
             doc.image(logoPath, 50, 45, {
                 fit: [170, 75],
                 align: 'left',
@@ -102,14 +149,12 @@ const drawHeader = (doc, documentType, subtitle = null) => {
         drawTextLogo(doc);
     }
 
-    // Right side: document type
     const typeLabel = documentType === 'receipt' ? 'Receipt' : 'Invoice';
     doc.font('Helvetica-Bold')
         .fontSize(32)
         .fillColor(COLORS.navy)
         .text(typeLabel, 300, 48, { width: 250, align: 'right' });
 
-    // Optional pill (PAYMENT RECEIVED)
     if (subtitle) {
         doc.save();
         doc.roundedRect(428, 92, 122, 20, 10).fill('#EAF6EE');
@@ -120,7 +165,6 @@ const drawHeader = (doc, documentType, subtitle = null) => {
         doc.restore();
     }
 
-    // Divider — placed well below the logo
     doc.moveTo(50, 135).lineTo(550, 135)
         .lineWidth(1.5)
         .strokeColor(COLORS.navy)
@@ -140,7 +184,7 @@ const drawTextLogo = (doc) => {
 };
 
 // ============ RECEIPT PDF ============
-const generateReceiptPDF = (receipt, payment, invoice, client) => {
+const generateReceiptPDF = (receipt, payment, invoice, client, options = {}) => {
     const doc = new PDFDocument({
         ...PDF_OPTIONS,
         info: {
@@ -154,7 +198,6 @@ const generateReceiptPDF = (receipt, payment, invoice, client) => {
         }
     });
 
-    // Header
     drawHeader(doc, 'receipt', 'PAYMENT RECEIVED');
 
     // ---------- META ----------
@@ -297,6 +340,12 @@ const generateReceiptPDF = (receipt, payment, invoice, client) => {
         { width: 200 }
     );
 
+    // ---------- STAMP ----------
+    drawReceiptStamp(doc, receipt, {
+        ...options,
+        stampedAt: new Date()
+    });
+
     // ---------- FOOTER ----------
     yPos = 520;
     doc.moveTo(50, yPos).lineTo(550, yPos).lineWidth(0.5).strokeColor(COLORS.line).stroke();
@@ -422,5 +471,6 @@ const generateInvoicePDF = (invoice, client) => {
 
 module.exports = {
     generateReceiptPDF,
-    generateInvoicePDF
+    generateInvoicePDF,
+    getReceiptFilename
 };

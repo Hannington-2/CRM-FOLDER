@@ -54,7 +54,7 @@ export const startDashboardTour = (opts = {}) => {
             // ===== WELCOME =====
             {
                 popover: {
-                    title: 'Welcome to Nairobi Forensics CRM!',
+                    title: 'Welcome',
                     description:
                         "Let me show you around in 60 seconds. You'll learn where everything is and how to manage clients, invoices, payments, and reports.",
                     side: 'center',

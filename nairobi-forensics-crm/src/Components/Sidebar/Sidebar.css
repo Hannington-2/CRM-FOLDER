@@ -2,9 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 :root {
-    --brand-navy: #050A30;
+    --brand-navy: #0b153b;
     --brand-navy-light: #0A1350;
-    --brand-red: #D32F2F;
+    --brand-red: var(--brand-accent);
 }
 
 .sidebar {

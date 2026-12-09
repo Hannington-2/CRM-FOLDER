@@ -40,9 +40,9 @@ const TourPrompt = () => {
                     <FaGraduationCap />
                 </div>
 
-                <h2>Welcome aboard! 🎉</h2>
+                <h2>Welcome aboard! </h2>
                 <p>
-                    New here? Let us give you a quick <strong>60-second tour</strong> of the
+                    New here? Let us give you a quick <strong>overview</strong> of the
                     dashboard so you can hit the ground running.
                 </p>
 
