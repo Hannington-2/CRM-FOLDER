@@ -299,6 +299,38 @@
     font-size: 0.85rem;
 }
 
+.payment-picker-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.payment-picker-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid #161B54;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #161B54;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.payment-picker-refresh:hover:not(:disabled) {
+    border-color: #D4001A;
+    background: #D4001A;
+    color: #FFFFFF;
+}
+
+.payment-picker-refresh:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .payment-picker-close {
     flex: 0 0 auto;
     padding: 6px;
@@ -390,6 +422,10 @@
 
     .payment-picker-header {
         padding: 16px;
+    }
+
+    .payment-picker-header-actions {
+        flex: 0 0 auto;
     }
 
     .payment-invoice-option {

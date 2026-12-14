@@ -7,6 +7,7 @@ import {
     FaArrowUp
 } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import { useAuth } from '../../context/AuthContext';
 import './dashboard.css';
 
@@ -220,7 +221,7 @@ const Dashboard = () => {
                             </button>
                         </div>
                         {loading ? (
-                            <p className="empty-state">Loading...</p>
+                            <LoadingSpinner label="Loading invoices..." />
                         ) : recentInvoices.length === 0 ? (
                             <div className="empty-state">
                                 <FaFileInvoiceDollar size={32} />
@@ -277,7 +278,7 @@ const Dashboard = () => {
                             </button>
                         </div>
                         {loading ? (
-                            <p className="empty-state">Loading...</p>
+                            <LoadingSpinner label="Loading payments..." />
                         ) : recentPayments.length === 0 ? (
                             <div className="empty-state">
                                 <FaMoneyBillWave size={32} />

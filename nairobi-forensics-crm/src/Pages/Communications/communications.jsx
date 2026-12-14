@@ -6,6 +6,7 @@ import {
     FaBell, FaBullhorn, FaFileInvoiceDollar, FaReceipt
 } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import { useNotifications } from '../../context/NotificationContext';
 import './communications.css';
 
@@ -363,7 +364,7 @@ const HistoryPanel = ({ history, loading }) => {
             </div>
 
             {loading ? (
-                <p className="empty-state">Loading history...</p>
+                <LoadingSpinner label="Loading history..." />
             ) : history.length === 0 ? (
                 <div className="empty-state large">
                     <FaHistory size={40} />

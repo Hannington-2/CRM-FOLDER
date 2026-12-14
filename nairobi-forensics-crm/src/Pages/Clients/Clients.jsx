@@ -8,6 +8,7 @@ import { apiFetch } from '../../utils/api';
 import { downloadExcel } from '../../utils/excelDownload';
 import { useNotifications } from '../../context/NotificationContext';
 import ConfirmDialog from '../../Components/ConfirmDialog/ConfirmDialog';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import ClientModal from './ClientModal';
 import './Clients.css';
 
@@ -164,7 +165,7 @@ const Clients = () => {
             {/* Table */}
             <div className="panel">
                 {loading ? (
-                    <p className="empty-state">Loading clients...</p>
+                    <LoadingSpinner label="Loading clients..." />
                 ) : error ? (
                     <p className="empty-state error">{error}</p>
                 ) : filtered.length === 0 ? (

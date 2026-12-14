@@ -5,6 +5,7 @@ import {
     FaChartLine, FaArrowUp, FaArrowDown, FaClock
 } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import './reports.css';
 
 const Reports = () => {
@@ -124,7 +125,7 @@ const Reports = () => {
                     <h1>Reports</h1>
                     <p>Financial and operational insights</p>
                 </div>
-                <p className="empty-state">Loading reports...</p>
+                <LoadingSpinner label="Loading reports..." />
             </div>
         );
     }

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute';
@@ -18,6 +18,7 @@ import Reports from './Pages/Reports/reports';
 // import Communications from './Pages/Communications/communications';
 import Settings from './Pages/Settings/settings';
 import ToastContainer from './Components/Notifications/ToastContainer';
+import NotFound from './Pages/NotFound/NotFound';
 
 function App() {
   return (
@@ -49,7 +50,7 @@ function App() {
               <Route path="settings" element={<Settings />} />
             </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
 
           <ToastContainer />

@@ -4,6 +4,7 @@ import { FaTimes, FaPrint, FaMoneyBillWave, FaDownload, FaMinusCircle } from 're
 import { apiFetch } from '../../utils/api';
 import { useNotifications } from '../../context/NotificationContext';
 import { downloadPDF } from '../../utils/pdfDownload';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import PaymentModal from './PaymentModal';
 import IssueCreditNoteModal from './IssueCreditNoteModal';
 import './ViewInvoiceModal.css';
@@ -117,7 +118,7 @@ const ViewInvoiceModal = ({ invoiceId, onClose, onRefresh }) => {
             <div className="modal-backdrop" onClick={onClose}>
                 <div className="modal view-invoice-modal" onClick={e => e.stopPropagation()}>
                     <div className="modal-body">
-                        <p style={{ textAlign: 'center', padding: '40px' }}>Loading...</p>
+                        <LoadingSpinner label="Loading invoice..." />
                     </div>
                 </div>
             </div>

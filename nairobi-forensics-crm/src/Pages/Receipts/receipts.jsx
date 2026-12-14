@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { FaSearch, FaReceipt, FaEye } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
 import ViewReceiptModal from './ViewReceiptModal';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import './receipts.css';
 
 const Receipts = () => {
@@ -74,7 +75,7 @@ const Receipts = () => {
 
             <div className="panel">
                 {loading ? (
-                    <p className="empty-state">Loading receipts...</p>
+                    <LoadingSpinner label="Loading receipts..." />
                 ) : error ? (
                     <p className="empty-state error">{error}</p>
                 ) : filtered.length === 0 ? (

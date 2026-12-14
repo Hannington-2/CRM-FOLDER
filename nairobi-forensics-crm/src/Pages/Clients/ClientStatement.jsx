@@ -8,6 +8,7 @@ import {
 import { apiFetch } from '../../utils/api';
 import { downloadExcel } from '../../utils/excelDownload';
 import { useNotifications } from '../../context/NotificationContext';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import ViewReceiptModal from '../Receipts/ViewReceiptModal';
 import './ClientStatement.css';
 
@@ -82,7 +83,7 @@ const ClientStatement = () => {
     if (loading) {
         return (
             <div className="client-statement-page">
-                <p className="loading">Loading statement...</p>
+                <LoadingSpinner label="Loading statement..." />
             </div>
         );
     }

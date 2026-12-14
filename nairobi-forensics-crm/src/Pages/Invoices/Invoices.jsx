@@ -4,6 +4,7 @@ import { FaPlus, FaSearch, FaEye, FaTrash, FaFileInvoiceDollar } from 'react-ico
 import { apiFetch } from '../../utils/api';
 import { useNotifications } from '../../context/NotificationContext';
 import ConfirmDialog from '../../Components/ConfirmDialog/ConfirmDialog';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import InvoiceModal from './InvoiceModal';
 import ViewInvoiceModal from './ViewInvoiceModal';
 import './Invoices.css';
@@ -145,7 +146,7 @@ const Invoices = () => {
             {/* Table */}
             <div className="panel">
                 {loading ? (
-                    <p className="empty-state">Loading invoices...</p>
+                    <LoadingSpinner label="Loading invoices..." />
                 ) : error ? (
                     <p className="empty-state error">{error}</p>
                 ) : filtered.length === 0 ? (

@@ -4,6 +4,7 @@ import { FaTimes, FaPrint, FaDownload } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
 import { useNotifications } from '../../context/NotificationContext';
 import { downloadPDF } from '../../utils/pdfDownload';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import './ViewReceiptModal.css';
 
 const ViewReceiptModal = ({ receiptId, onClose }) => {
@@ -70,7 +71,7 @@ const ViewReceiptModal = ({ receiptId, onClose }) => {
             <div className="modal-backdrop" onClick={onClose}>
                 <div className="modal receipt-modal">
                     <div className="modal-body">
-                        <p style={{ textAlign: 'center', padding: '40px' }}>Loading...</p>
+                        <LoadingSpinner label="Loading receipt..." />
                     </div>
                 </div>
             </div>

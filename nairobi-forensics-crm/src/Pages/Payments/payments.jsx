@@ -1,12 +1,28 @@
 // src/Pages/Payments/payments.jsx
 import { useState, useEffect } from 'react';
-import { FaSearch, FaMoneyBillWave, FaPlus, FaTimes } from 'react-icons/fa';
+import { FaSearch, FaMoneyBillWave, FaPlus, FaTimes, FaSyncAlt } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
 import './payments.css';
 import { FaFileExcel } from 'react-icons/fa';
 import { downloadExcel } from '../../utils/excelDownload';
 import { useNotifications } from '../../context/NotificationContext';
+import LoadingSpinner from '../../Components/LoadingSpinner/LoadingSpinner';
 import PaymentModal from '../Invoices/PaymentModal';
+
+const getOutstandingBalance = (invoice) => {
+    const total = Number(invoice.total || 0);
+    const totalCredited = Number(invoice.totalCredited || 0);
+    const storedNetTotal = Number(invoice.netTotal);
+    const netTotal = Number.isFinite(storedNetTotal) &&
+        (storedNetTotal > 0 || total === 0 || totalCredited >= total)
+        ? storedNetTotal
+        : Math.max(0, total - totalCredited);
+    const calculatedBalance = Math.max(0, netTotal - Number(invoice.totalPaid || 0));
+    const storedBalance = Number(invoice.balance || 0);
+
+    const hasTotalData = invoice.netTotal !== undefined || invoice.total !== undefined;
+    return hasTotalData ? calculatedBalance : Math.max(0, storedBalance);
+};
 
 const Payments = () => {
     const [payments, setPayments] = useState([]);
@@ -34,20 +50,28 @@ const Payments = () => {
         }
     };
 
-    const openInvoicePicker = async () => {
-        setInvoicePickerOpen(true);
+    const loadAvailableInvoices = async () => {
         setInvoicesLoading(true);
         setInvoiceError('');
         try {
             const invoices = await apiFetch('/invoices');
-            setAvailableInvoices(invoices.filter(invoice =>
-                invoice.status !== 'cancelled' && Number(invoice.balance) > 0
-            ));
+            setAvailableInvoices(invoices
+                .filter(invoice => invoice.status !== 'cancelled')
+                .map(invoice => ({
+                    ...invoice,
+                    balance: getOutstandingBalance(invoice)
+                }))
+                .filter(invoice => invoice.balance > 0));
         } catch (err) {
             setInvoiceError(err.message || 'Could not load invoices.');
         } finally {
             setInvoicesLoading(false);
         }
+    };
+
+    const openInvoicePicker = () => {
+        setInvoicePickerOpen(true);
+        loadAvailableInvoices();
     };
 
     useEffect(() => { load(); }, []);
@@ -170,7 +194,7 @@ const Payments = () => {
             {/* Table */}
             <div className="panel">
                 {loading ? (
-                    <p className="empty-state">Loading payments...</p>
+                    <LoadingSpinner label="Loading payments..." />
                 ) : error ? (
                     <p className="empty-state error">{error}</p>
                 ) : filtered.length === 0 ? (
@@ -235,19 +259,29 @@ const Payments = () => {
                                 <h2 id="payment-picker-title">Choose an invoice</h2>
                                 <p>Select the invoice this payment should be applied to.</p>
                             </div>
-                            <button
-                                type="button"
-                                className="payment-picker-close"
-                                onClick={() => setInvoicePickerOpen(false)}
-                                aria-label="Close invoice selection"
-                            >
-                                <FaTimes />
-                            </button>
+                            <div className="payment-picker-header-actions">
+                                <button
+                                    type="button"
+                                    className="payment-picker-refresh"
+                                    onClick={loadAvailableInvoices}
+                                    disabled={invoicesLoading}
+                                >
+                                    <FaSyncAlt /> Refresh
+                                </button>
+                                <button
+                                    type="button"
+                                    className="payment-picker-close"
+                                    onClick={() => setInvoicePickerOpen(false)}
+                                    aria-label="Close invoice selection"
+                                >
+                                    <FaTimes />
+                                </button>
+                            </div>
                         </div>
 
                         <div className="payment-picker-list">
                             {invoicesLoading ? (
-                                <p className="payment-picker-message">Loading invoices...</p>
+                                <LoadingSpinner label="Loading invoices..." />
                             ) : invoiceError ? (
                                 <p className="payment-picker-message error">{invoiceError}</p>
                             ) : availableInvoices.length === 0 ? (

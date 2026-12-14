@@ -1,24 +1,13 @@
 // src/Components/ProtectedRoute/ProtectedRoute.jsx
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
 
 const ProtectedRoute = ({ children }) => {
     const { isAuthenticated, loading, logoutReason } = useAuth();
 
     if (loading) {
-        return (
-            <div style={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#161B54',
-                color: '#FFFFFF',
-                fontFamily: 'Montserrat, sans-serif'
-            }}>
-                Loading...
-            </div>
-        );
+        return <LoadingSpinner label="Checking your session..." fullScreen />;
     }
 
     if (!isAuthenticated) {

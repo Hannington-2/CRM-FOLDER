@@ -23,7 +23,8 @@ export const apiFetch = async (endpoint, options = {}) => {
     const config = {
         method,
         headers,
-        credentials: 'include'    // ← sends HTTP-only auth cookie
+        credentials: 'include',    // sends HTTP-only auth cookie
+        cache: method === 'GET' ? 'no-store' : 'default'
     };
 
     if (options.body) {
