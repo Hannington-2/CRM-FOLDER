@@ -58,7 +58,8 @@ export const apiFetch = async (endpoint, options = {}) => {
 // ============================================================
 export const publicFetch = async (endpoint, options = {}) => {
     const method = (options.method || 'GET').toUpperCase();
-    const headers = options.body ? { 'Content-Type': 'application/json' } : {};
+    const isLogin = endpoint === '/auth/login';
+    const headers = options.body && !isLogin ? { 'Content-Type': 'application/json' } : {};
     const isAuthBootstrap = endpoint.startsWith('/auth/login') || endpoint.startsWith('/auth/register');
 
     if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && !isAuthBootstrap) {
@@ -72,7 +73,9 @@ export const publicFetch = async (endpoint, options = {}) => {
     };
 
     if (options.body) {
-        config.body = JSON.stringify(options.body);
+        config.body = isLogin
+            ? new URLSearchParams(options.body)
+            : JSON.stringify(options.body);
     }
 
     const response = await fetch(`${API_URL}${endpoint}`, config);
