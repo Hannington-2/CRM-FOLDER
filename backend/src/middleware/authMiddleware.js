@@ -1,7 +1,7 @@
 // backend/src/middleware/authMiddleware.js
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-require('../models/Organization');   // ← ADD THIS LINE (registers the model for populate)
+require('../models/Organization'); 
 const { runWithOrganization } = require('../utils/organizationContext');
 
 const AUTH_COOKIE_NAME = 'nf_token';
