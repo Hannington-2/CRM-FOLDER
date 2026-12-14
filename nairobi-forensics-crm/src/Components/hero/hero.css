@@ -3,10 +3,10 @@
 
 :root {
     /* Brand Colors from Logo */
-    --brand-navy: #050A30;
-    --brand-red: #D32F2F;
-    --brand-green: #006400;
-    --brand-text: #ffffff;
+    --brand-navy: #161B54;
+    --brand-red: #D4001A;
+    --brand-green: #161B54;
+    --brand-text: #FFFFFF;
 }
 
 * {
@@ -74,13 +74,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        100deg,
-        rgba(5, 10, 48, 0.95) 0%,
-        rgba(5, 10, 48, 0.85) 30%,
-        rgba(5, 10, 48, 0.55) 60%,
-        rgba(5, 10, 48, 0.35) 100%
-    );
+    background: rgba(22, 27, 84, 0.95);
     z-index: 2;
 }
 
@@ -118,7 +112,7 @@
     margin-bottom: 45px;
     max-width: 580px;
     line-height: 1.7;
-    color: #e0e0e0;
+    color: #FFFFFF;
 }
 
 /* --- BUTTONS --- */
@@ -145,27 +139,27 @@
 /* Primary Button (Red) */
 .btn-primary {
     background-color: var(--brand-red);
-    color: #ffffff;
+    color: #FFFFFF;
     border-color: var(--brand-red);
-    box-shadow: 0 8px 20px rgba(211, 47, 47, 0.35);
+    box-shadow: 0 8px 20px rgba(212, 0, 26, 0.35);
 }
 
 .btn-primary:hover {
-    background-color: #b02525;
-    border-color: #b02525;
+    background-color: #D4001A;
+    border-color: #D4001A;
     transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(211, 47, 47, 0.5);
+    box-shadow: 0 12px 25px rgba(212, 0, 26, 0.5);
 }
 
 /* Secondary Button (Outline) */
 .btn-secondary {
     background-color: transparent;
-    color: #ffffff;
-    border-color: #ffffff;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
 }
 
 .btn-secondary:hover {
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     color: var(--brand-navy);
     transform: translateY(-2px);
 }

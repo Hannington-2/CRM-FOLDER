@@ -177,7 +177,7 @@ exports.login = async (req, res) => {
         }
 
         if (!user.organization) {
-            console.error('⚠️ User has no organization:', user.email);
+            console.error(' User has no organization:', user.email);
             return res.status(403).json({
                 message: 'Your account is not assigned to an organization. Contact admin.'
             });

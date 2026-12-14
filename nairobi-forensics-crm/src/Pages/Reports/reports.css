@@ -4,7 +4,7 @@
 .reports-page {
     padding: 30px;
     font-family: 'Montserrat', sans-serif;
-    background: #f9fafb;
+    background: #FFFFFF;
     min-height: calc(100vh - 70px);
     min-width: 0;
 }
@@ -17,11 +17,11 @@
     font-size: 1.8rem;
     font-weight: 700;
     margin: 0 0 5px;
-    color: #111827;
+    color: #161B54;
 }
 
 .reports-page .page-header p {
-    color: #6b7280;
+    color: #161B54;
     margin: 0;
     font-size: 0.9rem;
 }
@@ -35,20 +35,20 @@
 }
 
 .kpi-card {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
     padding: 22px;
     display: flex;
     align-items: center;
     gap: 16px;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(22, 27, 84, 0.04);
     transition: transform 0.2s ease;
 }
 
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 12px rgba(22, 27, 84, 0.06);
 }
 
 .kpi-icon {
@@ -59,14 +59,14 @@
     align-items: center;
     justify-content: center;
     font-size: 1.3rem;
-    color: #fff;
+    color: #FFFFFF;
     flex-shrink: 0;
 }
 
-.kpi-icon.blue { background: #3b82f6; }
-.kpi-icon.purple { background: #8b5cf6; }
-.kpi-icon.green { background: #10b981; }
-.kpi-icon.orange { background: #f59e0b; }
+.kpi-icon.blue { background: #161B54; }
+.kpi-icon.purple { background: #FFFFFF; }
+.kpi-icon.green { background: #161B54; }
+.kpi-icon.orange { background: #D4001A; }
 
 .kpi-content {
     display: flex;
@@ -78,14 +78,14 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #6b7280;
+    color: #161B54;
     font-weight: 700;
 }
 
 .kpi-value {
     font-size: 1.7rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     line-height: 1;
 }
 
@@ -99,10 +99,10 @@
 
 .financial-card,
 .collection-card {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(22, 27, 84, 0.04);
     padding: 25px;
     min-width: 0;
 }
@@ -118,13 +118,13 @@
 .collection-card h2 {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
     margin: 0;
 }
 
 .fin-icon {
     font-size: 1.3rem;
-    color: #D32F2F;
+    color: #D4001A;
 }
 
 .fin-rows {
@@ -135,27 +135,27 @@
 
 .fin-block {
     padding-left: 15px;
-    border-left: 3px solid #050A30;
+    border-left: 3px solid #161B54;
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.fin-block.green { border-left-color: #10b981; }
-.fin-block.red { border-left-color: #D32F2F; }
+.fin-block.green { border-left-color: #161B54; }
+.fin-block.red { border-left-color: #D4001A; }
 
 .fin-label {
     font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: #6b7280;
+    color: #161B54;
     font-weight: 700;
 }
 
 .fin-value {
     font-size: 1.2rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     overflow-wrap: anywhere;
 }
 
@@ -184,11 +184,11 @@
 }
 
 .collection-circle .track {
-    stroke: #e5e7eb;
+    stroke: #FFFFFF;
 }
 
 .collection-circle .progress {
-    stroke: #10b981;
+    stroke: #161B54;
     stroke-linecap: round;
     transition: stroke-dasharray 0.8s ease;
 }
@@ -200,12 +200,12 @@
     transform: translate(-50%, -50%);
     font-size: 1.6rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
 }
 
 .collection-note {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: #161B54;
     margin: 0;
     line-height: 1.5;
 }
@@ -220,10 +220,10 @@
 
 /* Panel */
 .reports-page .panel {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(22, 27, 84, 0.04);
     margin-bottom: 20px;
     overflow-x: auto;
     min-width: 0;
@@ -231,13 +231,13 @@
 
 .reports-page .panel-header {
     padding: 18px 22px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .reports-page .panel-header h2 {
     font-size: 1rem;
     margin: 0;
-    color: #111827;
+    color: #161B54;
     font-weight: 700;
 }
 
@@ -253,7 +253,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px 22px;
-    border-bottom: 1px solid #f9fafb;
+    border-bottom: 1px solid #FFFFFF;
     font-size: 0.9rem;
 }
 
@@ -272,31 +272,31 @@
 .status-count {
     font-size: 1.1rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
 }
 
 .method-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #6b7280;
+    background: #161B54;
 }
 
-.method-dot.mpesa { background: #10b981; }
-.method-dot.bank_transfer { background: #3b82f6; }
-.method-dot.cash { background: #f59e0b; }
-.method-dot.cheque { background: #8b5cf6; }
-.method-dot.card { background: #D32F2F; }
-.method-dot.other { background: #6b7280; }
+.method-dot.mpesa { background: #161B54; }
+.method-dot.bank_transfer { background: #161B54; }
+.method-dot.cash { background: #D4001A; }
+.method-dot.cheque { background: #FFFFFF; }
+.method-dot.card { background: #D4001A; }
+.method-dot.other { background: #161B54; }
 
 .method-name {
     font-weight: 600;
-    color: #374151;
+    color: #161B54;
 }
 
 .method-amount {
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
     font-family: 'Montserrat', monospace;
 }
 
@@ -311,19 +311,19 @@
 .report-table th {
     text-align: left;
     padding: 12px 22px;
-    background: #f9fafb;
-    color: #6b7280;
+    background: #FFFFFF;
+    color: #161B54;
     font-weight: 700;
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .report-table td {
     padding: 14px 22px;
-    border-bottom: 1px solid #f9fafb;
-    color: #374151;
+    border-bottom: 1px solid #FFFFFF;
+    color: #161B54;
 }
 
 .report-table tr:last-child td {
@@ -332,11 +332,11 @@
 
 .report-table .rank {
     font-weight: 800;
-    color: #9ca3af;
+    color: #161B54;
 }
 
-.green-text { color: #059669; font-weight: 700; }
-.red-text { color: #D32F2F; font-weight: 700; }
+.green-text { color: #161B54; font-weight: 700; }
+.red-text { color: #D4001A; font-weight: 700; }
 
 /* Activity list */
 .activity-list {
@@ -348,7 +348,7 @@
     align-items: center;
     gap: 14px;
     padding: 14px 22px;
-    border-bottom: 1px solid #f9fafb;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .activity-item:last-child { border-bottom: none; }
@@ -361,12 +361,12 @@
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
-    color: #fff;
+    color: #FFFFFF;
     flex-shrink: 0;
 }
 
-.activity-icon.green { background: #d1fae5; color: #059669; }
-.activity-icon.red { background: #fee2e2; color: #991b1b; }
+.activity-icon.green { background: #FFFFFF; color: #161B54; }
+.activity-icon.red { background: #FFFFFF; color: #D4001A; }
 
 .activity-content {
     flex: 1;
@@ -378,12 +378,12 @@
 .activity-title {
     font-size: 0.88rem;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
 }
 
 .activity-sub {
     font-size: 0.75rem;
-    color: #6b7280;
+    color: #161B54;
     font-family: 'Montserrat', monospace;
 }
 
@@ -397,7 +397,7 @@
 .empty-state {
     padding: 30px;
     text-align: center;
-    color: #9ca3af;
+    color: #161B54;
     font-size: 0.9rem;
 }
 
@@ -406,7 +406,7 @@
     font-size: 0.85rem;
 }
 
-.empty-state.error { color: #c62828; }
+.empty-state.error { color: #D4001A; }
 
 /* Status badges (reuse) */
 .status-badge {
@@ -419,11 +419,11 @@
     letter-spacing: 0.4px;
 }
 
-.status-badge.paid { background: #d1fae5; color: #065f46; }
-.status-badge.unpaid { background: #fee2e2; color: #991b1b; }
-.status-badge.partially_paid { background: #fef3c7; color: #92400e; }
-.status-badge.overdue { background: #fee2e2; color: #7f1d1d; }
-.status-badge.cancelled { background: #e5e7eb; color: #6b7280; }
+.status-badge.paid { background: #FFFFFF; color: #161B54; }
+.status-badge.unpaid { background: #FFFFFF; color: #D4001A; }
+.status-badge.partially_paid { background: #FFFFFF; color: #D4001A; }
+.status-badge.overdue { background: #FFFFFF; color: #D4001A; }
+.status-badge.cancelled { background: #FFFFFF; color: #161B54; }
 
 /* Responsive */
 @media (max-width: 900px) {

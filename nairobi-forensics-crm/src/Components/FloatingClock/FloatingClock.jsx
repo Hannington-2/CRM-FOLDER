@@ -226,7 +226,7 @@ const FloatingClock = () => {
                 onClick={(e) => {
                     e.stopPropagation();
                     // Placeholder — future voice feature
-                    console.log('🎤 Voice feature coming soon');
+                    console.log(' Voice feature coming soon');
                 }}
                 title="Voice input (coming soon)"
             >

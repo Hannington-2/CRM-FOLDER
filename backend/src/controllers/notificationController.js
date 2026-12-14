@@ -139,7 +139,7 @@ exports.createTest = async (req, res) => {
         const notification = await Notification.create({
             user: req.user.id,
             type: 'system',
-            title: '🔔 Test Notification',
+            title: 'Test Notification',
             message: 'This is a test notification. Your bell is working!',
             link: '/dashboard'
         });

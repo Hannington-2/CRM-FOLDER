@@ -32,7 +32,7 @@ exports.subscribe = async (req, res) => {
             { upsert: true, new: true, setDefaultsOnInsert: true }
         );
 
-        console.log(`✅ Push subscription saved for user ${req.user.id} — ${deviceName}`);
+        console.log(` Push subscription saved for user ${req.user.id} — ${deviceName}`);
         res.status(201).json({ message: 'Subscribed', subscription });
     } catch (error) {
         console.error(error);
@@ -93,7 +93,7 @@ exports.removeSubscription = async (req, res) => {
 exports.sendTest = async (req, res) => {
     try {
         const result = await sendPushToUser(req.user.id, {
-            title: ' Test Notification',
+            title: 'Test Notification',
             body: 'If you see this, push notifications are working!',
             icon: '/icons/icon-192.png',
             badge: '/icons/icon-96.png',

@@ -4,7 +4,7 @@
 .session-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(5, 10, 48, 0.75);
+    background: rgba(22, 27, 84, 0.75);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     z-index: 100000;
@@ -22,13 +22,13 @@
 }
 
 .session-modal {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 16px;
     padding: 32px 30px 24px;
     max-width: 440px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 25px 70px rgba(22, 27, 84, 0.35);
     animation: sessionSlideIn 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -39,7 +39,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #050A30 0%, #D32F2F 100%);
+    background: #161B54;
 }
 
 @keyframes sessionSlideIn {
@@ -57,8 +57,8 @@
     width: 62px;
     height: 62px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    color: #b45309;
+    background: #FFFFFF;
+    color: #D4001A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -75,19 +75,19 @@
 .session-modal h2 {
     font-size: 1.3rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     margin: 0 0 10px;
 }
 
 .session-modal p {
     font-size: 0.88rem;
-    color: #6b7280;
+    color: #161B54;
     line-height: 1.55;
     margin: 0 0 22px;
 }
 
 .session-modal p strong {
-    color: #D32F2F;
+    color: #D4001A;
     font-weight: 700;
 }
 
@@ -105,11 +105,11 @@
 }
 
 .countdown-track {
-    stroke: #f3f4f6;
+    stroke: #FFFFFF;
 }
 
 .countdown-progress {
-    stroke: #D32F2F;
+    stroke: #D4001A;
     stroke-linecap: round;
     transition: stroke-dasharray 1s linear;
 }
@@ -127,7 +127,7 @@
 .countdown-number {
     font-size: 2.2rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     line-height: 1;
 }
 
@@ -135,7 +135,7 @@
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: #9ca3af;
+    color: #161B54;
     font-weight: 700;
     margin-top: 2px;
 }
@@ -164,29 +164,29 @@
 }
 
 .session-btn-ghost {
-    background: #f3f4f6;
-    color: #374151;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 .session-btn-ghost:hover {
-    background: #e5e7eb;
+    background: #FFFFFF;
 }
 
 .session-btn-primary {
-    background: #D32F2F;
-    color: #fff;
-    box-shadow: 0 6px 16px rgba(211, 47, 47, 0.35);
+    background: #D4001A;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(212, 0, 26, 0.35);
 }
 
 .session-btn-primary:hover {
-    background: #b02525;
+    background: #D4001A;
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(211, 47, 47, 0.45);
+    box-shadow: 0 8px 20px rgba(212, 0, 26, 0.45);
 }
 
 .session-note {
     font-size: 0.72rem !important;
-    color: #9ca3af !important;
+    color: #FFFFFF !important;
     margin-top: 18px !important;
     margin-bottom: 0 !important;
     font-style: italic;

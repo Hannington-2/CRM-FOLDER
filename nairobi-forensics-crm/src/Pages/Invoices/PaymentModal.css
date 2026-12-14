@@ -7,7 +7,7 @@
 
 /* ===== PAYMENT SUMMARY ===== */
 .payment-summary {
-    background: #f9fafb;
+    background: #FFFFFF;
     border-radius: 10px;
     padding: 16px 18px;
     margin-bottom: 20px;
@@ -26,18 +26,18 @@
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #9ca3af;
+    color: #161B54;
     font-weight: 700;
 }
 
 .payment-summary span:last-child {
     font-size: 0.9rem;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
 }
 
-.payment-summary .paid { color: #059669; }
-.payment-summary .outstanding { color: #D32F2F; font-size: 1rem; }
+.payment-summary .paid { color: #161B54; }
+.payment-summary .outstanding { color: #D4001A; font-size: 1rem; }
 
 /* Form styles */
 .payment-modal .form-row {
@@ -61,19 +61,19 @@
 .payment-modal .form-group label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #374151;
+    color: #161B54;
 }
 
 .payment-modal .form-group input,
 .payment-modal .form-group select,
 .payment-modal .form-group textarea {
     padding: 11px 13px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #FFFFFF;
     border-radius: 8px;
     font-family: inherit;
     font-size: 0.9rem;
-    color: #374151;
-    background: #fff;
+    color: #161B54;
+    background: #FFFFFF;
     transition: all 0.2s ease;
 }
 
@@ -81,13 +81,13 @@
 .payment-modal .form-group select:focus,
 .payment-modal .form-group textarea:focus {
     outline: none;
-    border-color: #050A30;
-    box-shadow: 0 0 0 3px rgba(5, 10, 48, 0.08);
+    border-color: #161B54;
+    box-shadow: 0 0 0 3px rgba(22, 27, 84, 0.08);
 }
 
 .field-hint {
     font-size: 0.72rem;
-    color: #9ca3af;
+    color: #161B54;
     margin-top: 4px;
 }
 
@@ -118,8 +118,8 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-    color: #059669;
+    background: #FFFFFF;
+    color: #161B54;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,20 +129,20 @@
 }
 
 @keyframes successPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-    50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 27, 84, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(22, 27, 84, 0); }
 }
 
 .payment-success-modal h2 {
     font-size: 1.5rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     margin: 0 0 8px;
 }
 
 .success-subtitle {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: #161B54;
     margin: 0 0 24px;
 }
 
@@ -152,11 +152,11 @@
 }
 
 .success-amount-block {
-    background: linear-gradient(135deg, var(--brand-navy) 0%, #1a2b61 100%);
+    background: var(--brand-navy);
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 20px;
-    color: #fff;
+    color: #FFFFFF;
     position: relative;
     overflow: hidden;
 }
@@ -189,7 +189,7 @@
 }
 
 .success-receipt-info {
-    background: #f9fafb;
+    background: #FFFFFF;
     border-radius: 10px;
     padding: 14px 18px;
     margin-bottom: 16px;
@@ -201,13 +201,13 @@
     justify-content: space-between;
     padding: 6px 0;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: #161B54;
     gap: 8px;
     min-width: 0;
 }
 
 .receipt-info-row strong {
-    color: #111827;
+    color: #161B54;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
     min-width: 0;
@@ -221,9 +221,9 @@
     justify-content: center;
     gap: 8px;
     padding: 10px 14px;
-    background: #eff6ff;
+    background: #FFFFFF;
     border-radius: 8px;
-    color: #1d4ed8;
+    color: #161B54;
     font-size: 0.8rem;
     font-weight: 600;
     margin-bottom: 20px;
@@ -259,24 +259,24 @@
 }
 
 .btn-view-receipt {
-    background: #f3f4f6;
-    color: #374151;
-    border: 1px solid #e5e7eb;
+    background: #FFFFFF;
+    color: #161B54;
+    border: 1px solid #FFFFFF;
 }
 
 .btn-view-receipt:hover {
-    background: #e5e7eb;
+    background: #FFFFFF;
 }
 
 .btn-download-receipt {
     background: var(--brand-accent);
-    color: #fff;
+    color: #FFFFFF;
 }
 
 .btn-download-receipt:hover:not(:disabled) {
     background: var(--brand-accent-hover);
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 6px 16px rgba(22, 27, 84, 0.35);
 }
 
 .btn-download-receipt:disabled {
@@ -290,7 +290,7 @@
     border-radius: 8px;
     border: none;
     background: var(--brand-navy);
-    color: #fff;
+    color: #FFFFFF;
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 700;
@@ -299,7 +299,7 @@
 }
 
 .btn-done:hover {
-    background: #1a2470;
+    background: #161B54;
     transform: translateY(-1px);
 }
 

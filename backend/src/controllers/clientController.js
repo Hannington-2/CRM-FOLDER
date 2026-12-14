@@ -117,7 +117,7 @@ exports.createClient = async (req, res) => {
         notify({
             userId: null,
             type: 'client_added',
-            title: '👤 New Client Added',
+            title: 'New Client Added',
             message: `${client.name} (${clientCode}) has been added to the system`,
             link: '/dashboard/clients',
             data: { clientId: client._id, clientName: client.name, clientCode }

@@ -8,13 +8,13 @@
 
 .bell-btn {
     position: relative;
-    background: #f3f4f6;
+    background: #FFFFFF;
     border: none;
     width: 42px;
     height: 42px;
     border-radius: 50%;
     cursor: pointer;
-    color: #4b5563;
+    color: #161B54;
     font-size: 1.05rem;
     display: flex;
     align-items: center;
@@ -23,8 +23,8 @@
 }
 
 .bell-btn:hover {
-    background: #e5e7eb;
-    color: #050A30;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 .bell-badge {
@@ -34,15 +34,15 @@
     min-width: 20px;
     height: 20px;
     padding: 0 5px;
-    background: #D32F2F;
-    color: #fff;
+    background: #D4001A;
+    color: #FFFFFF;
     border-radius: 10px;
     font-size: 0.65rem;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #fff;
+    border: 2px solid #FFFFFF;
     animation: bellPulse 2s infinite;
 }
 
@@ -57,10 +57,10 @@
     right: 0;
     width: 380px;
     max-width: calc(100vw - 30px);
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-    border: 1px solid #e5e7eb;
+    box-shadow: 0 20px 50px rgba(22, 27, 84, 0.18);
+    border: 1px solid #FFFFFF;
     overflow: hidden;
     z-index: 500;
     animation: dropIn 0.2s ease;
@@ -76,20 +76,20 @@
     justify-content: space-between;
     align-items: flex-start;
     padding: 16px 18px;
-    border-bottom: 1px solid #f3f4f6;
-    background: #fafbfc;
+    border-bottom: 1px solid #FFFFFF;
+    background: #FFFFFF;
 }
 
 .dropdown-header h3 {
     font-size: 1rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     margin: 0 0 3px;
 }
 
 .header-count {
     font-size: 0.72rem;
-    color: #D32F2F;
+    color: #D4001A;
     font-weight: 700;
 }
 
@@ -99,13 +99,13 @@
 }
 
 .header-btn {
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: #FFFFFF;
+    border: 1px solid #FFFFFF;
     width: 32px;
     height: 32px;
     border-radius: 6px;
     cursor: pointer;
-    color: #6b7280;
+    color: #161B54;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -114,14 +114,14 @@
 }
 
 .header-btn:hover {
-    background: #050A30;
-    color: #fff;
-    border-color: #050A30;
+    background: #161B54;
+    color: #FFFFFF;
+    border-color: #161B54;
 }
 
 .header-btn.danger:hover {
-    background: #D32F2F;
-    border-color: #D32F2F;
+    background: #D4001A;
+    border-color: #D4001A;
 }
 
 .dropdown-list {
@@ -132,7 +132,7 @@
 .empty-notifications {
     padding: 50px 20px;
     text-align: center;
-    color: #9ca3af;
+    color: #161B54;
 }
 
 .empty-notifications svg {
@@ -145,7 +145,7 @@
     margin: 0 0 4px;
     font-size: 0.9rem;
     font-weight: 700;
-    color: #6b7280;
+    color: #161B54;
 }
 
 .empty-notifications span {
@@ -157,22 +157,22 @@
     align-items: flex-start;
     gap: 12px;
     padding: 14px 18px;
-    border-bottom: 1px solid #f9fafb;
+    border-bottom: 1px solid #FFFFFF;
     cursor: pointer;
     transition: background 0.15s ease;
     position: relative;
 }
 
 .notification-item:hover {
-    background: #f9fafb;
+    background: #FFFFFF;
 }
 
 .notification-item.unread {
-    background: #f0f4ff;
+    background: #FFFFFF;
 }
 
 .notification-item.unread:hover {
-    background: #e0e7ff;
+    background: #FFFFFF;
 }
 
 .notif-icon {
@@ -182,17 +182,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: #FFFFFF;
     font-size: 0.85rem;
     flex-shrink: 0;
 }
 
-.notif-icon.purple { background: #8b5cf6; }
-.notif-icon.green { background: #10b981; }
-.notif-icon.blue { background: #3b82f6; }
-.notif-icon.orange { background: #f59e0b; }
-.notif-icon.red { background: #D32F2F; }
-.notif-icon.gray { background: #6b7280; }
+.notif-icon.purple { background: #FFFFFF; }
+.notif-icon.green { background: #161B54; }
+.notif-icon.blue { background: #161B54; }
+.notif-icon.orange { background: #D4001A; }
+.notif-icon.red { background: #D4001A; }
+.notif-icon.gray { background: #161B54; }
 
 .notif-body {
     flex: 1;
@@ -202,13 +202,13 @@
 .notif-title {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
     margin-bottom: 3px;
 }
 
 .notif-message {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: #161B54;
     line-height: 1.4;
     margin-bottom: 4px;
     word-wrap: break-word;
@@ -216,7 +216,7 @@
 
 .notif-time {
     font-size: 0.7rem;
-    color: #9ca3af;
+    color: #161B54;
     font-weight: 600;
 }
 
@@ -226,14 +226,14 @@
     right: 40px;
     width: 8px;
     height: 8px;
-    background: #3b82f6;
+    background: #161B54;
     border-radius: 50%;
 }
 
 .notif-delete {
     background: transparent;
     border: none;
-    color: #d1d5db;
+    color: #161B54;
     cursor: pointer;
     padding: 6px;
     border-radius: 4px;
@@ -247,8 +247,8 @@
 }
 
 .notif-delete:hover {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
 }
 
 @media (max-width: 480px) {

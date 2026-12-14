@@ -4,7 +4,7 @@
 .receipts-page {
     padding: 30px;
     font-family: 'Montserrat', sans-serif;
-    background: #f9fafb;
+    background: #FFFFFF;
     min-height: calc(100vh - 70px);
     min-width: 0;
 }
@@ -13,11 +13,11 @@
     font-size: 1.8rem;
     font-weight: 700;
     margin: 0 0 5px;
-    color: #111827;
+    color: #161B54;
 }
 
 .receipts-page .page-header p {
-    color: #6b7280;
+    color: #161B54;
     margin: 0 0 25px;
     font-size: 0.9rem;
 }
@@ -36,13 +36,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: #FFFFFF;
+    border: 1px solid #FFFFFF;
     padding: 10px 15px;
     border-radius: 8px;
 }
 
-.receipts-page .search-box svg { color: #9ca3af; }
+.receipts-page .search-box svg { color: #161B54; }
 .receipts-page .search-box input {
     border: none;
     background: transparent;
@@ -50,20 +50,20 @@
     width: 100%;
     font-family: inherit;
     font-size: 0.9rem;
-    color: #374151;
+    color: #161B54;
 }
 
 .receipts-page .result-count {
-    color: #6b7280;
+    color: #161B54;
     font-size: 0.85rem;
     font-weight: 600;
 }
 
 .receipts-page .panel {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(22, 27, 84, 0.04);
     overflow-x: auto;
     min-width: 0;
 }
@@ -71,7 +71,7 @@
 .receipts-page .empty-state {
     padding: 60px 40px;
     text-align: center;
-    color: #9ca3af;
+    color: #161B54;
     font-size: 0.9rem;
     display: flex;
     flex-direction: column;
@@ -89,22 +89,22 @@
 .receipts-page .data-table th {
     text-align: left;
     padding: 14px 20px;
-    background: #f9fafb;
-    color: #6b7280;
+    background: #FFFFFF;
+    color: #161B54;
     font-weight: 700;
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .receipts-page .data-table td {
     padding: 15px 20px;
-    border-bottom: 1px solid #f9fafb;
-    color: #374151;
+    border-bottom: 1px solid #FFFFFF;
+    color: #161B54;
 }
 
-.receipts-page .data-table tr:hover { background: #fafbfc; }
+.receipts-page .data-table tr:hover { background: #FFFFFF; }
 
 .receipts-page .actions-cell {
     display: flex;
@@ -113,14 +113,14 @@
 }
 
 .receipts-page .icon-btn {
-    background: #f3f4f6;
+    background: #FFFFFF;
     border: none;
     width: 44px;
     height: 44px;
     flex: 0 0 44px;
     border-radius: 6px;
     cursor: pointer;
-    color: #6b7280;
+    color: #161B54;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,8 +129,8 @@
 }
 
 .receipts-page .icon-btn.view:hover {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 @media (max-width: 900px) {
@@ -141,11 +141,11 @@
     .receipts-page .data-table td:last-child {
         position: sticky;
         right: 0;
-        background: #fff;
+        background: #FFFFFF;
         z-index: 1;
     }
     .receipts-page .data-table th:last-child {
-        background: #f9fafb;
+        background: #FFFFFF;
         z-index: 2;
     }
 }

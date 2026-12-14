@@ -90,7 +90,7 @@ router.post('/test', async (req, res) => {
     try {
         const { sendPushToUser } = require('../services/webPushService');
         const result = await sendPushToUser(req.user.id, {
-            title: '🔔 Test Notification',
+            title: 'Test Notification',
             body: 'If you see this, push notifications are working!',
             icon: '/icons/icon-192.png',
             badge: '/icons/icon-96.png',

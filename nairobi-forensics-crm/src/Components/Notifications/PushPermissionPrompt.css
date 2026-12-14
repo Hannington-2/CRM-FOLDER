@@ -19,11 +19,11 @@
 }
 
 .nf-push-inner {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 12px;
     padding: 14px 14px 12px;
-    box-shadow: 0 10px 40px rgba(5, 10, 48, 0.22);
-    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 40px rgba(22, 27, 84, 0.22);
+    border: 1px solid #FFFFFF;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -35,7 +35,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #050A30 0%, #D32F2F 100%);
+    background: #161B54;
     border-radius: 12px 12px 0 0;
 }
 
@@ -50,8 +50,8 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #050A30, #1a2470);
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -60,7 +60,7 @@
 }
 
 .nf-push-icon-success {
-    background: linear-gradient(135deg, #10b981, #059669);
+    background: #161B54;
 }
 
 .nf-push-body {
@@ -72,14 +72,14 @@
     margin: 0;
     font-size: 0.85rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     line-height: 1.2;
 }
 
 .nf-push-body p {
     margin: 4px 0 0;
     font-size: 0.75rem;
-    color: #6b7280;
+    color: #161B54;
     line-height: 1.45;
 }
 
@@ -103,12 +103,12 @@
 }
 
 .nf-push-btn-solid {
-    background: #D32F2F;
-    color: #fff;
+    background: #D4001A;
+    color: #FFFFFF;
 }
 
 .nf-push-btn-solid:hover:not(:disabled) {
-    background: #b02525;
+    background: #D4001A;
 }
 
 .nf-push-btn-solid:disabled {
@@ -117,12 +117,12 @@
 }
 
 .nf-push-btn-ghost {
-    background: #f3f4f6;
-    color: #374151;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 .nf-push-btn-ghost:hover:not(:disabled) {
-    background: #e5e7eb;
+    background: #FFFFFF;
 }
 
 .nf-push-x {
@@ -131,7 +131,7 @@
     right: 8px;
     background: none;
     border: none;
-    color: #9ca3af;
+    color: #161B54;
     cursor: pointer;
     font-size: 0.75rem;
     padding: 4px;
@@ -144,8 +144,8 @@
 }
 
 .nf-push-x:hover {
-    color: #374151;
-    background: #f3f4f6;
+    color: #161B54;
+    background: #FFFFFF;
 }
 
 @media (max-width: 480px) {
@@ -157,12 +157,12 @@
     }
 }
 .nf-push-icon-warn {
-    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    background: #D4001A !important;
 }
 
 .nf-push-error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
     padding: 8px 10px;
     border-radius: 6px;
     font-size: 0.72rem;
@@ -170,16 +170,16 @@
     line-height: 1.4;
 }
 .nf-push-icon-success {
-    background: linear-gradient(135deg, #10b981, #059669) !important;
+    background: #161B54 !important;
 }
 
 .nf-push-icon-warn {
-    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    background: #D4001A !important;
 }
 
 .nf-push-error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
     padding: 8px 10px;
     border-radius: 6px;
     font-size: 0.72rem;

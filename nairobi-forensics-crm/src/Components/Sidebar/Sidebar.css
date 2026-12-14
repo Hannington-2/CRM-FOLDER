@@ -2,8 +2,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 :root {
-    --brand-navy: #0b153b;
-    --brand-navy-light: #0A1350;
+    --brand-navy: #161B54;
+    --brand-navy-light: #161B54;
     --brand-red: var(--brand-accent);
 }
 
@@ -15,7 +15,7 @@
     height: 100vh;
     height: 100dvh;
     background: var(--brand-navy);
-    color: #fff;
+    color: #FFFFFF;
     display: flex;
     flex-direction: column;
     font-family: 'Montserrat', sans-serif;
@@ -86,12 +86,12 @@
 
 .nav-item:hover {
     background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    color: #FFFFFF;
 }
 
 .nav-item.active {
-    background: rgba(211, 47, 47, 0.15);
-    color: #fff;
+    background: rgba(212, 0, 26, 0.15);
+    color: #FFFFFF;
     border-left-color: var(--brand-red);
 }
 
@@ -161,7 +161,7 @@
 .logout-btn:hover {
     background: var(--brand-red);
     border-color: var(--brand-red);
-    color: #fff;
+    color: #FFFFFF;
 }
 
 /* Mobile overlay */
@@ -182,7 +182,7 @@
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.6);
+        background: rgba(22, 27, 84, 0.6);
         z-index: 99;
     }
 }

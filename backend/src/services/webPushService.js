@@ -27,10 +27,10 @@ const sendPushToSubscription = async (subscription, payload) => {
     } catch (err) {
         // 404 or 410 = subscription expired / unsubscribed
         if (err.statusCode === 404 || err.statusCode === 410) {
-            console.log('🗑️ Expired subscription, removing:', subscription.endpoint);
+            console.log(' Expired subscription, removing:', subscription.endpoint);
             await PushSubscription.findByIdAndDelete(subscription._id);
         } else {
-            console.error('❌ Push send failed:', err.message);
+            console.error(' Push send failed:', err.message);
         }
         return false;
     }
@@ -41,7 +41,7 @@ const sendPushToSubscription = async (subscription, payload) => {
  */
 const sendPushToUser = async (userId, payload) => {
     const subscriptions = await PushSubscription.find({ user: userId, isActive: true });
-    console.log(`📤 Sending push to ${subscriptions.length} device(s) of user ${userId}`);
+    console.log(` Sending push to ${subscriptions.length} device(s) of user ${userId}`);
 
     const results = await Promise.allSettled(
         subscriptions.map(sub => sendPushToSubscription(sub, payload))

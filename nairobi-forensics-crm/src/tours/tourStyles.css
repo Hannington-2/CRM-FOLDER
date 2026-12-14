@@ -2,24 +2,24 @@
 
 .driver-popover {
     font-family: 'Montserrat', sans-serif !important;
-    background: #ffffff !important;
+    background: #FFFFFF !important;
     border-radius: 14px !important;
     padding: 24px !important;
-    box-shadow: 0 25px 70px rgba(5, 10, 48, 0.35) !important;
+    box-shadow: 0 25px 70px rgba(22, 27, 84, 0.35) !important;
     max-width: 550px !important;
 }
 
 .driver-popover-title {
     font-size: 1.1rem !important;
     font-weight: 800 !important;
-    color: #050A30 !important;
+    color: #161B54 !important;
     margin-bottom: 10px !important;
     line-height: 1.3 !important;
 }
 
 .driver-popover-description {
     font-size: 0.92rem !important;
-    color: #4b5563 !important;
+    color: #161B54 !important;
     line-height: 1.65 !important;
     font-weight: 500 !important;
 }
@@ -27,7 +27,7 @@
 .driver-popover-footer {
     margin-top: 18px !important;
     padding-top: 14px !important;
-    border-top: 1px solid #f3f4f6 !important;
+    border-top: 1px solid #FFFFFF !important;
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
@@ -38,7 +38,7 @@
 .driver-popover-progress-text {
     font-size: 0.75rem !important;
     font-weight: 700 !important;
-    color: #9ca3af !important;
+    color: #FFFFFF !important;
     text-transform: uppercase !important;
     letter-spacing: 0.5px !important;
 }
@@ -63,24 +63,24 @@
 }
 
 .driver-popover-prev-btn {
-    background: #f3f4f6 !important;
-    color: #374151 !important;
-    border: 1px solid #e5e7eb !important;
+    background: #FFFFFF !important;
+    color: #161B54 !important;
+    border: 1px solid #FFFFFF !important;
 }
 
 .driver-popover-prev-btn:hover {
-    background: #e5e7eb !important;
+    background: #FFFFFF !important;
 }
 
 .driver-popover-next-btn {
-    background: #D32F2F !important;
-    color: #ffffff !important;
+    background: #D4001A !important;
+    color: #FFFFFF !important;
 }
 
 .driver-popover-next-btn:hover {
-    background: #b02525 !important;
+    background: #D4001A !important;
     transform: translateY(-1px) !important;
-    box-shadow: 0 6px 16px rgba(211, 47, 47, 0.35) !important;
+    box-shadow: 0 6px 16px rgba(212, 0, 26, 0.35) !important;
 }
 
 /* Close (X) button */
@@ -88,32 +88,32 @@
     position: absolute !important;
     top: 12px !important;
     right: 12px !important;
-    color: #9ca3af !important;
+    color: #FFFFFF !important;
     font-size: 0.9rem !important;
     transition: color 0.2s ease !important;
 }
 
 .driver-popover-close-btn:hover {
-    color: #374151 !important;
+    color: #161B54 !important;
 }
 
 /* Arrow */
 .driver-popover-arrow-side-left.driver-popover-arrow {
-    border-right-color: #ffffff !important;
+    border-right-color: #FFFFFF !important;
 }
 .driver-popover-arrow-side-right.driver-popover-arrow {
-    border-left-color: #ffffff !important;
+    border-left-color: #FFFFFF !important;
 }
 .driver-popover-arrow-side-top.driver-popover-arrow {
-    border-bottom-color: #ffffff !important;
+    border-bottom-color: #FFFFFF !important;
 }
 .driver-popover-arrow-side-bottom.driver-popover-arrow {
-    border-top-color: #ffffff !important;
+    border-top-color: #FFFFFF !important;
 }
 
 /* Highlight ring around target */
 .driver-active-element {
-    outline: 3px solid #D32F2F !important;
+    outline: 3px solid #D4001A !important;
     outline-offset: 4px !important;
     border-radius: 6px !important;
 }

@@ -8,7 +8,7 @@
 .credit-note-subtitle {
     display: block;
     font-size: 0.8rem;
-    color: #6b7280;
+    color: #161B54;
     font-weight: 500;
     margin-top: 4px;
     font-family: 'JetBrains Mono', monospace;
@@ -19,15 +19,15 @@
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    background: #fef3c7;
-    border-left: 4px solid #f59e0b;
+    background: #FFFFFF;
+    border-left: 4px solid #D4001A;
     border-radius: 8px;
     padding: 14px 16px;
     margin-bottom: 20px;
 }
 
 .credit-note-warning svg {
-    color: #b45309;
+    color: #D4001A;
     font-size: 1.1rem;
     flex-shrink: 0;
     margin-top: 2px;
@@ -36,24 +36,24 @@
 .credit-note-warning strong {
     display: block;
     font-size: 0.85rem;
-    color: #78350f;
+    color: #D4001A;
     margin-bottom: 3px;
 }
 
 .credit-note-warning p {
     margin: 0;
     font-size: 0.78rem;
-    color: #92400e;
+    color: #D4001A;
     line-height: 1.5;
 }
 
 /* Summary block */
 .credit-note-summary {
-    background: #f9fafb;
+    background: #FFFFFF;
     border-radius: 10px;
     padding: 16px 18px;
     margin-bottom: 20px;
-    border: 1px solid #f3f4f6;
+    border: 1px solid #FFFFFF;
 }
 
 .summary-row {
@@ -62,8 +62,8 @@
     align-items: center;
     padding: 8px 0;
     font-size: 0.88rem;
-    color: #4b5563;
-    border-bottom: 1px dashed #e5e7eb;
+    color: #161B54;
+    border-bottom: 1px dashed #FFFFFF;
 }
 
 .summary-row:last-child {
@@ -73,28 +73,28 @@
 .summary-row strong {
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
 }
 
 .summary-row.muted {
-    color: #9ca3af;
+    color: #161B54;
     font-size: 0.82rem;
 }
 
 .summary-row.muted strong {
-    color: #9ca3af;
+    color: #161B54;
 }
 
 .summary-row.highlight {
-    border-top: 2px solid #e5e7eb;
+    border-top: 2px solid #FFFFFF;
     padding-top: 12px;
     margin-top: 6px;
-    color: #D32F2F;
+    color: #D4001A;
     font-weight: 700;
 }
 
 .summary-row.highlight strong {
-    color: #D32F2F;
+    color: #D4001A;
     font-size: 1rem;
 }
 
@@ -107,7 +107,7 @@
     display: block;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #374151;
+    color: #161B54;
     margin-bottom: 6px;
 }
 
@@ -116,13 +116,13 @@
 .credit-note-modal .input-group textarea {
     width: 100%;
     padding: 11px 13px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #FFFFFF;
     border-radius: 8px;
     font-family: inherit;
     font-size: 0.9rem;
-    color: #374151;
+    color: #161B54;
     transition: all 0.2s ease;
-    background: #fff;
+    background: #FFFFFF;
     box-sizing: border-box;
 }
 
@@ -130,8 +130,8 @@
 .credit-note-modal .input-group select:focus,
 .credit-note-modal .input-group textarea:focus {
     outline: none;
-    border-color: #050A30;
-    box-shadow: 0 0 0 3px rgba(5, 10, 48, 0.08);
+    border-color: #161B54;
+    box-shadow: 0 0 0 3px rgba(22, 27, 84, 0.08);
 }
 
 .credit-note-modal .input-group textarea {
@@ -142,21 +142,21 @@
 .field-hint {
     display: block;
     font-size: 0.72rem;
-    color: #9ca3af;
+    color: #161B54;
     margin-top: 4px;
     font-weight: 500;
 }
 
 /* Preview */
 .credit-note-preview {
-    background: linear-gradient(135deg, #050A30 0%, #1a2470 100%);
+    background: #161B54;
     border-radius: 10px;
     padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
-    color: #fff;
+    color: #FFFFFF;
 }
 
 .credit-note-preview span {
@@ -175,13 +175,13 @@
 
 /* Error state */
 .credit-note-error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
     padding: 14px 16px;
     border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 600;
-    border-left: 4px solid #D32F2F;
+    border-left: 4px solid #D4001A;
     margin-bottom: 16px;
 }
 
@@ -189,8 +189,8 @@
 .btn-danger {
     padding: 12px 22px;
     border-radius: 8px;
-    background: #D32F2F;
-    color: #fff;
+    background: #D4001A;
+    color: #FFFFFF;
     border: none;
     font-family: inherit;
     font-size: 0.9rem;
@@ -200,9 +200,9 @@
 }
 
 .btn-danger:hover:not(:disabled) {
-    background: #b02525;
+    background: #D4001A;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(211, 47, 47, 0.35);
+    box-shadow: 0 6px 16px rgba(212, 0, 26, 0.35);
 }
 
 .btn-danger:disabled {

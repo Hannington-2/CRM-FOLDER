@@ -130,7 +130,7 @@ exports.createCreditNote = async (req, res) => {
             organizationId: req.organization._id,
             userId: null,
             type: 'invoice_created',
-            title: '📝 Credit Note Issued',
+            title: 'Credit Note Issued',
             message: `${client.name} — ${creditNoteNumber} for KES ${amount.toLocaleString()}`,
             link: '/dashboard/invoices',
             data: {

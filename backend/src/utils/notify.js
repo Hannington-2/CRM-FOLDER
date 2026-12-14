@@ -53,7 +53,7 @@ const notify = async ({ organizationId, userId = null, type, title, message, lin
                 url: link || '/dashboard',
                 notificationId: notification._id
             });
-            console.log(`🔔 Push sent: ${result.sent}/${result.total} devices — ${title}`);
+            console.log(` Push sent: ${result.sent}/${result.total} devices — ${title}`);
         } catch (pushErr) {
             // Don't fail the whole operation if push fails
             console.error('Push send failed (non-fatal):', pushErr.message);

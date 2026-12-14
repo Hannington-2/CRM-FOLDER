@@ -114,7 +114,7 @@ const ClientModal = ({ client, onClose, onSuccess }) => {
                         <div className="form-row">
                             <div className="form-group">
                                 <label>
-                                    Client Code {!isEditing && <span style={{ color: '#9ca3af', fontWeight: 400 }}>(auto if empty)</span>}
+                                    Client Code {!isEditing && <span style={{ color: '#161B54', fontWeight: 400 }}>(auto if empty)</span>}
                                 </label>
                                 <input
                                     name="code"
@@ -124,7 +124,7 @@ const ClientModal = ({ client, onClose, onSuccess }) => {
                                     maxLength={10}
                                     style={{ textTransform: 'uppercase', fontFamily: 'monospace' }}
                                 />
-                                <small style={{ color: '#6b7280', fontSize: '0.7rem' }}>
+                                <small style={{ color: '#161B54', fontSize: '0.7rem' }}>
                                     3–10 letters/digits. Used to prefix invoices & receipts.
                                 </small>
                             </div>

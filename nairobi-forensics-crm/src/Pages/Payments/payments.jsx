@@ -1,11 +1,12 @@
 // src/Pages/Payments/payments.jsx
 import { useState, useEffect } from 'react';
-import { FaSearch, FaMoneyBillWave } from 'react-icons/fa';
+import { FaSearch, FaMoneyBillWave, FaPlus, FaTimes } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
 import './payments.css';
 import { FaFileExcel } from 'react-icons/fa';
 import { downloadExcel } from '../../utils/excelDownload';
 import { useNotifications } from '../../context/NotificationContext';
+import PaymentModal from '../Invoices/PaymentModal';
 
 const Payments = () => {
     const [payments, setPayments] = useState([]);
@@ -15,6 +16,11 @@ const Payments = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const { showToast } = useNotifications();
+    const [invoicePickerOpen, setInvoicePickerOpen] = useState(false);
+    const [availableInvoices, setAvailableInvoices] = useState([]);
+    const [invoicesLoading, setInvoicesLoading] = useState(false);
+    const [invoiceError, setInvoiceError] = useState('');
+    const [selectedInvoice, setSelectedInvoice] = useState(null);
 
     const load = async () => {
         try {
@@ -25,6 +31,22 @@ const Payments = () => {
             setError(err.message);
         } finally {
             setLoading(false);
+        }
+    };
+
+    const openInvoicePicker = async () => {
+        setInvoicePickerOpen(true);
+        setInvoicesLoading(true);
+        setInvoiceError('');
+        try {
+            const invoices = await apiFetch('/invoices');
+            setAvailableInvoices(invoices.filter(invoice =>
+                invoice.status !== 'cancelled' && Number(invoice.balance) > 0
+            ));
+        } catch (err) {
+            setInvoiceError(err.message || 'Could not load invoices.');
+        } finally {
+            setInvoicesLoading(false);
         }
     };
 
@@ -95,6 +117,12 @@ const Payments = () => {
                         disabled={exporting}
                     >
                         <FaFileExcel /> {exporting ? 'Generating...' : 'Export to Excel'}
+                    </button>
+                    <button
+                        className="btn-payment"
+                        onClick={openInvoicePicker}
+                    >
+                        <FaPlus /> Add Payment
                     </button>
             </div>
 
@@ -189,6 +217,79 @@ const Payments = () => {
                     </table>
                 )}
             </div>
+
+            {invoicePickerOpen && (
+                <div
+                    className="payment-picker-backdrop"
+                    onClick={() => setInvoicePickerOpen(false)}
+                >
+                    <section
+                        className="payment-invoice-picker"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="payment-picker-title"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className="payment-picker-header">
+                            <div>
+                                <h2 id="payment-picker-title">Choose an invoice</h2>
+                                <p>Select the invoice this payment should be applied to.</p>
+                            </div>
+                            <button
+                                type="button"
+                                className="payment-picker-close"
+                                onClick={() => setInvoicePickerOpen(false)}
+                                aria-label="Close invoice selection"
+                            >
+                                <FaTimes />
+                            </button>
+                        </div>
+
+                        <div className="payment-picker-list">
+                            {invoicesLoading ? (
+                                <p className="payment-picker-message">Loading invoices...</p>
+                            ) : invoiceError ? (
+                                <p className="payment-picker-message error">{invoiceError}</p>
+                            ) : availableInvoices.length === 0 ? (
+                                <p className="payment-picker-message">
+                                    No invoices have an outstanding balance. Create an invoice before recording a payment.
+                                </p>
+                            ) : (
+                                availableInvoices.map(invoice => (
+                                    <button
+                                        type="button"
+                                        className="payment-invoice-option"
+                                        key={invoice._id}
+                                        onClick={() => {
+                                            setSelectedInvoice(invoice);
+                                            setInvoicePickerOpen(false);
+                                        }}
+                                    >
+                                        <span>
+                                            <strong>{invoice.invoiceNumber}</strong>
+                                            <small>{invoice.client?.name || 'Unknown client'}</small>
+                                        </span>
+                                        <span className="payment-invoice-balance">
+                                            Balance {formatKES(invoice.balance)}
+                                        </span>
+                                    </button>
+                                ))
+                            )}
+                        </div>
+                    </section>
+                </div>
+            )}
+
+            {selectedInvoice && (
+                <PaymentModal
+                    invoice={selectedInvoice}
+                    onClose={() => setSelectedInvoice(null)}
+                    onSuccess={() => {
+                        setSelectedInvoice(null);
+                        load();
+                    }}
+                />
+            )}
         </div>
     );
 };

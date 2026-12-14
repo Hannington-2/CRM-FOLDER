@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 async function dropOldIndexes() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
-        console.log('✅ Connected to MongoDB\n');
+        console.log(' Connected to MongoDB\n');
 
         const db = mongoose.connection.db;
 
@@ -18,20 +18,20 @@ async function dropOldIndexes() {
         for (const col of collections) {
             try {
                 await db.collection(col.name).dropIndex(col.index);
-                console.log(`✅ Dropped index "${col.index}" on ${col.name}`);
+                console.log(` Dropped index "${col.index}" on ${col.name}`);
             } catch (err) {
                 if (err.code === 27) {
-                    console.log(`ℹ️  Index "${col.index}" not found on ${col.name} (already removed)`);
+                    console.log(`ℹ  Index "${col.index}" not found on ${col.name} (already removed)`);
                 } else {
-                    console.log(`⚠️  Could not drop "${col.index}" on ${col.name}: ${err.message}`);
+                    console.log(`  Could not drop "${col.index}" on ${col.name}: ${err.message}`);
                 }
             }
         }
 
-        console.log('\n✅ All old indexes processed\n');
+        console.log('\n All old indexes processed\n');
         process.exit(0);
     } catch (error) {
-        console.error('❌ Failed:', error);
+        console.error(' Failed:', error);
         process.exit(1);
     }
 }

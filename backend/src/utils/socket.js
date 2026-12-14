@@ -28,16 +28,16 @@ export const connectSocket = (userId) => {
     });
 
     socket.on('connect', () => {
-        console.log('🔌 Socket connected');
+        console.log(' Socket connected');
         socket.emit('register', String(userId));
     });
 
     socket.on('disconnect', (reason) => {
-        console.log('❌ Socket disconnected:', reason);
+        console.log(' Socket disconnected:', reason);
     });
 
     socket.on('connect_error', (err) => {
-        console.warn('⚠️ Socket connection error:', err.message);
+        console.warn(' Socket connection error:', err.message);
     });
 
     return socket;

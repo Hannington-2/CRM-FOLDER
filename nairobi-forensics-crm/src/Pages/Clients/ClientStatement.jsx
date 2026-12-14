@@ -2,12 +2,13 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
-    FaArrowLeft, FaFileExcel, FaPrint, FaUser,
-    FaPhone, FaEnvelope, FaMapMarkerAlt, FaReceipt
+    FaArrowLeft, FaFileExcel, FaPrint,
+    FaPhone, FaEnvelope, FaReceipt
 } from 'react-icons/fa';
 import { apiFetch } from '../../utils/api';
 import { downloadExcel } from '../../utils/excelDownload';
 import { useNotifications } from '../../context/NotificationContext';
+import ViewReceiptModal from '../Receipts/ViewReceiptModal';
 import './ClientStatement.css';
 
 const ClientStatement = () => {
@@ -19,6 +20,7 @@ const ClientStatement = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [exporting, setExporting] = useState(false);
+    const [viewingReceiptId, setViewingReceiptId] = useState(null);
 
     useEffect(() => {
         const load = async () => {
@@ -100,7 +102,7 @@ const ClientStatement = () => {
 
     if (!data) return null;
 
-    const { client, summary, ledger } = data;
+    const { client, summary, ledger, receipts = [] } = data;
 
     return (
         <div className="client-statement-page">
@@ -202,36 +204,64 @@ const ClientStatement = () => {
                                 <th style={{ textAlign: 'right' }}>Debit</th>
                                 <th style={{ textAlign: 'right' }}>Credit</th>
                                 <th style={{ textAlign: 'right' }}>Balance</th>
+                                <th>Receipt</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {ledger.map((entry, idx) => (
-                                <tr key={idx}>
-                                    <td>{formatDate(entry.date)}</td>
-                                    <td>
-                                        <span className={`type-badge ${entry.type}`}>
-                                            {entry.type.replace('_', ' ')}
-                                        </span>
-                                    </td>
-                                    <td><strong>{entry.reference}</strong></td>
-                                    <td>{entry.description}</td>
-                                    <td style={{ textAlign: 'right' }}>
-                                        {entry.debit > 0 ? formatKES(entry.debit) : '—'}
-                                    </td>
-                                    <td style={{ textAlign: 'right' }} className="credit-col">
-                                        {entry.credit > 0 ? formatKES(entry.credit) : '—'}
-                                    </td>
-                                    <td style={{ textAlign: 'right' }}>
-                                        <strong className={entry.runningBalance > 0 ? 'text-red' : 'text-green'}>
-                                            {formatKES(entry.runningBalance)}
-                                        </strong>
-                                    </td>
-                                </tr>
-                            ))}
+                            {ledger.map((entry, idx) => {
+                                const receipt = entry.type === 'payment'
+                                    ? receipts.find(item =>
+                                        String(item.payment) === String(entry.documentId)
+                                    )
+                                    : null;
+
+                                return (
+                                    <tr key={idx}>
+                                        <td>{formatDate(entry.date)}</td>
+                                        <td>
+                                            <span className={`type-badge ${entry.type}`}>
+                                                {entry.type.replace('_', ' ')}
+                                            </span>
+                                        </td>
+                                        <td><strong>{entry.reference}</strong></td>
+                                        <td>{entry.description}</td>
+                                        <td style={{ textAlign: 'right' }}>
+                                            {entry.debit > 0 ? formatKES(entry.debit) : '—'}
+                                        </td>
+                                        <td style={{ textAlign: 'right' }} className="credit-col">
+                                            {entry.credit > 0 ? formatKES(entry.credit) : '—'}
+                                        </td>
+                                        <td style={{ textAlign: 'right' }}>
+                                            <strong className={entry.runningBalance > 0 ? 'text-red' : 'text-green'}>
+                                                {formatKES(entry.runningBalance)}
+                                            </strong>
+                                        </td>
+                                        <td>
+                                            {receipt && (
+                                                <button
+                                                    type="button"
+                                                    className="btn-receipt"
+                                                    title={`Generate receipt for ${entry.reference}`}
+                                                    onClick={() => setViewingReceiptId(receipt._id)}
+                                                >
+                                                    <FaReceipt /> Generate Receipt
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 )}
             </div>
+
+            {viewingReceiptId && (
+                <ViewReceiptModal
+                    receiptId={viewingReceiptId}
+                    onClose={() => setViewingReceiptId(null)}
+                />
+            )}
         </div>
     );
 };

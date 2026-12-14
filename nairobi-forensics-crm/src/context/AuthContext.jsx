@@ -92,7 +92,7 @@ export const AuthProvider = ({ children }) => {
 
         // Actual auto-logout
         logoutTimerRef.current = setTimeout(() => {
-            console.log('🔒 Auto-logout: session expired');
+            console.log(' Auto-logout: session expired');
             logout('timeout');
         }, timeout);
     }, [user, clearTimers, logout]);
@@ -131,7 +131,7 @@ export const AuthProvider = ({ children }) => {
 
     // ===== Stay logged in (user clicked "Stay" in warning) =====
     const stayLoggedIn = useCallback(() => {
-        console.log('✅ User chose to stay logged in');
+        console.log(' User chose to stay logged in');
         resetTimers();
     }, [resetTimers]);
 

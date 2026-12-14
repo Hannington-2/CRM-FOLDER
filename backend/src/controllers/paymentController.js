@@ -82,7 +82,7 @@ exports.createPayment = async (req, res) => {
         if (idempotencyKey) {
             const existing = await Payment.findOne({ idempotencyKey });
             if (existing) {
-                console.log(`⚠️ Duplicate payment blocked (idempotency key)`);
+                console.log(` Duplicate payment blocked (idempotency key)`);
                 return res.status(409).json({
                     message: 'This payment was already recorded.',
                     duplicate: true,
@@ -102,7 +102,7 @@ exports.createPayment = async (req, res) => {
         }, 60);
 
         if (recentDuplicate) {
-            console.log(`⚠️ Duplicate payment blocked (recent: ${recentDuplicate.paymentNumber})`);
+            console.log(` Duplicate payment blocked (recent: ${recentDuplicate.paymentNumber})`);
             return res.status(409).json({
                 message: 'This payment was just recorded. Please refresh to confirm.',
                 duplicate: true,
@@ -170,7 +170,7 @@ exports.createPayment = async (req, res) => {
             organizationId: req.organization._id,
             userId: null,
             type: 'payment_received',
-            title: '💰 Payment Received',
+            title: 'Payment Received',
             message: `${clientDoc.name} paid KES ${paymentAmount.toLocaleString()} (${paymentNumber})`,
             link: '/dashboard/payments',
             data: {
@@ -186,7 +186,7 @@ exports.createPayment = async (req, res) => {
         notify({
             userId: null,
             type: 'receipt_generated',
-            title: '🧾 Receipt Generated',
+            title: 'Receipt Generated',
             message: `${receiptNumber} issued to ${clientDoc.name}`,
             link: '/dashboard/receipts',
             data: { receiptId: receipt._id, receiptNumber, amount: paymentAmount }

@@ -1,8 +1,8 @@
 /* topbar.css */
 .topbar {
     min-height: 70px;
-    background: #fff;
-    border-bottom: 1px solid #e5e7eb;
+    background: #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -19,7 +19,7 @@
     border: none;
     font-size: 1.3rem;
     cursor: pointer;
-    color: #374151;
+    color: #161B54;
     width: 44px;
     height: 44px;
     flex: 0 0 44px;
@@ -31,13 +31,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #f3f4f6;
+    background: #FFFFFF;
     padding: 8px 15px;
     border-radius: 8px;
 }
 
 .topbar-search svg {
-    color: #9ca3af;
+    color: #161B54;
 }
 
 .topbar-search input {
@@ -47,7 +47,7 @@
     width: 100%;
     font-family: inherit;
     font-size: 0.9rem;
-    color: #374151;
+    color: #161B54;
 }
 
 .topbar-right {
@@ -63,7 +63,7 @@
     border: none;
     font-size: 1.2rem;
     cursor: pointer;
-    color: #6b7280;
+    color: #161B54;
     padding: 5px;
     min-width: 44px;
     min-height: 44px;
@@ -75,7 +75,7 @@
     right: 5px;
     width: 8px;
     height: 8px;
-    background: #D32F2F;
+    background: #D4001A;
     border-radius: 50%;
 }
 
@@ -85,15 +85,15 @@
     gap: 10px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #374151;
+    color: #161B54;
 }
 
 .user-avatar-sm {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #050A30;
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;

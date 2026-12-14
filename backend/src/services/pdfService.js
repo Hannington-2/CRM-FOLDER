@@ -78,11 +78,11 @@ const findLogo = () => {
     ];
     for (const p of candidates) {
         if (fs.existsSync(p)) {
-            console.log('📄 PDF: Using logo from', p);
+            console.log(' PDF: Using logo from', p);
             return p;
         }
     }
-    console.warn('⚠️ PDF: No logo file found — using text fallback');
+    console.warn(' PDF: No logo file found — using text fallback');
     return null;
 };
 
@@ -142,7 +142,7 @@ const drawHeader = (doc, documentType, subtitle = null) => {
                 valign: 'top'
             });
         } catch (err) {
-            console.error('⚠️ PDF: Failed to render logo:', err.message);
+            console.error(' PDF: Failed to render logo:', err.message);
             drawTextLogo(doc);
         }
     } else {

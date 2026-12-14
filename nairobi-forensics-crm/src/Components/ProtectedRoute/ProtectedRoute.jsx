@@ -12,8 +12,8 @@ const ProtectedRoute = ({ children }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: '#050A30',
-                color: '#fff',
+                background: '#161B54',
+                color: '#FFFFFF',
                 fontFamily: 'Montserrat, sans-serif'
             }}>
                 Loading...

@@ -4,7 +4,7 @@
 .settings-page {
     padding: 30px;
     font-family: 'Montserrat', sans-serif;
-    background: #f9fafb;
+    background: #FFFFFF;
     min-height: calc(100vh - 70px);
     min-width: 0;
 }
@@ -13,33 +13,33 @@
     font-size: 1.8rem;
     font-weight: 700;
     margin: 0 0 5px;
-    color: #111827;
+    color: #161B54;
 }
 
 .settings-page .page-header p {
-    color: #6b7280;
+    color: #161B54;
     margin: 0 0 25px;
     font-size: 0.9rem;
 }
 
 .settings-page .panel {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(22, 27, 84, 0.04);
     margin-bottom: 20px;
     overflow: hidden;
 }
 
 .settings-page .panel-header {
     padding: 20px 25px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .settings-page .panel-header h2 {
     font-size: 1.05rem;
     margin: 0;
-    color: #111827;
+    color: #161B54;
     font-weight: 700;
 }
 
@@ -54,8 +54,8 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #050A30, #1a2470);
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -79,7 +79,7 @@
 
 .row-icon {
     font-size: 1rem;
-    color: #D32F2F;
+    color: #D4001A;
     width: 20px;
 }
 
@@ -88,7 +88,7 @@
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #9ca3af;
+    color: #161B54;
     font-weight: 700;
     margin-bottom: 2px;
 }
@@ -96,7 +96,7 @@
 .profile-row .value {
     display: block;
     font-size: 0.95rem;
-    color: #111827;
+    color: #161B54;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
@@ -106,7 +106,7 @@
 }
 
 .coming-soon p {
-    color: #6b7280;
+    color: #161B54;
     font-size: 0.9rem;
     margin: 0 0 15px;
 }
@@ -122,16 +122,16 @@
 
 .coming-soon li {
     padding: 10px 15px;
-    background: #f9fafb;
+    background: #FFFFFF;
     border-radius: 6px;
     font-size: 0.85rem;
-    color: #374151;
+    color: #161B54;
     font-weight: 500;
 }
 
 .coming-soon li::before {
     content: '→ ';
-    color: #D32F2F;
+    color: #D4001A;
     font-weight: 700;
     margin-right: 5px;
 }
@@ -164,8 +164,8 @@
     width: 50px;
     height: 50px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #050A30 0%, #1a2470 100%);
-    color: #ffffff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -182,21 +182,21 @@
     margin: 0 0 4px;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
 }
 
 .tour-settings-content p {
     margin: 0;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: #161B54;
     line-height: 1.5;
 }
 
 .tour-settings .btn-primary {
     padding: 10px 18px;
     border-radius: 8px;
-    background: #D32F2F;
-    color: #ffffff;
+    background: #D4001A;
+    color: #FFFFFF;
     border: none;
     font-family: inherit;
     font-size: 0.85rem;
@@ -210,7 +210,7 @@
 }
 
 .tour-settings .btn-primary:hover {
-    background: #b02525;
+    background: #D4001A;
     transform: translateY(-1px);
 }
 

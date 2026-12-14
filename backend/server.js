@@ -110,7 +110,7 @@ io.on('connection', (socket) => {
     if (socket.userId) {
         socket.join(`organization:${socket.organizationId}`);
         connectedUsers.set(String(socket.userId), socket.id);
-        console.log(`👤 User ${socket.userId} auto-registered with socket ${socket.id}`);
+        console.log(`User ${socket.userId} auto-registered with socket ${socket.id}`);
     }
 
     socket.on('register', (userId) => {

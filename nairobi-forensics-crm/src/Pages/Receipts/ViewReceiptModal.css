@@ -2,19 +2,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --navy: #181C58;
-    --green: #1F8A4C;
-    --ink: #1F2340;
-    --muted: #737791;
-    --line: #DADCE6;
-    --pale: #F3F4F9;
+    --navy: #161B54;
+    --green: #161B54;
+    --ink: #161B54;
+    --muted: #161B54;
+    --line: #FFFFFF;
+    --pale: #FFFFFF;
 }
 
 .receipt-modal {
     max-width: 720px;
     max-width: min(720px, calc(100vw - 24px));
     max-height: min(92vh, calc(100dvh - 24px));
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
     overflow: hidden;
     padding: 0;
@@ -32,7 +32,7 @@
 }
 
 .toolbar-btn {
-    background: #fff;
+    background: #FFFFFF;
     border: 1px solid var(--line);
     padding: 8px 16px;
     border-radius: 6px;
@@ -50,7 +50,7 @@
 
 .toolbar-btn:hover {
     background: var(--navy);
-    color: #fff;
+    color: #FFFFFF;
     border-color: var(--navy);
 }
 
@@ -64,7 +64,7 @@
     padding: 40px 48px 36px;
     font-family: 'Montserrat', sans-serif;
     color: var(--ink);
-    background: #fff;
+    background: #FFFFFF;
     max-height: 80vh;
     overflow-y: auto;
 }
@@ -167,14 +167,14 @@
     border-radius: 6px;
     padding: 24px 22px 22px;
     margin: 8px 0 26px;
-    background: #fff;
+    background: #FFFFFF;
 }
 
 .summary-box-title {
     position: absolute;
     top: -11px;
     left: 20px;
-    background: #fff;
+    background: #FFFFFF;
     padding: 0 10px;
     font-size: 0.68rem;
     font-weight: 800;
@@ -249,14 +249,14 @@
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 1.2px;
-    color: #B9C0D0;
+    color: #FFFFFF;
     text-transform: uppercase;
 }
 
 .highlight-value {
     font-size: 1.55rem;
     font-weight: 800;
-    color: #fff;
+    color: #FFFFFF;
     font-family: 'JetBrains Mono', monospace;
     letter-spacing: -0.5px;
     line-height: 1.1;
@@ -264,7 +264,7 @@
 
 .highlight-status {
     font-size: 0.76rem;
-    color: #B9C0D0;
+    color: #FFFFFF;
     font-weight: 600;
 }
 

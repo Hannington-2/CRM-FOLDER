@@ -2,11 +2,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
 
 :root {
-    --brand-navy: #0b153b;
+    --brand-navy: #161B54;
     --brand-red: var(--brand-accent);
-    --text-dark: #333333;
-    --text-light: #777777;
-    --input-bg: #f5f5f5;
+    --text-dark: #161B54;
+    --text-light: #161B54;
+    --input-bg: #FFFFFF;
 }
 
 * {
@@ -41,11 +41,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        to right,
-        rgba(5, 10, 48, 0.95) 0%,
-        rgba(5, 10, 48, 0.5) 100%
-    );
+    background: rgba(22, 27, 84, 0.95);
 }
 
 .register-left-content {
@@ -65,7 +61,7 @@
 .register-left-content p {
     font-size: 1rem;
     line-height: 1.6;
-    color: #e0e0e0;
+    color: #FFFFFF;
     margin-bottom: 40px;
 }
 
@@ -101,7 +97,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     padding: 60px 40px;
     position: relative;
     min-height: calc(100vh - 80px);
@@ -189,7 +185,7 @@
 }
 
 .btn-register:hover {
-    background-color: #b02525;
+    background-color: #D4001A;
     transform: translateY(-2px);
 }
 
@@ -219,9 +215,9 @@
 
 /* Error */
 .error-message {
-    background-color: #ffebee;
-    color: #c62828;
-    border-left: 4px solid #c62828;
+    background-color: #FFFFFF;
+    color: #D4001A;
+    border-left: 4px solid #D4001A;
     padding: 12px 15px;
     border-radius: 4px;
     font-size: 0.85rem;
@@ -302,7 +298,7 @@
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: #9ca3af;
+    color: #161B54;
     cursor: pointer;
     font-size: 1rem;
     padding: 6px;
@@ -314,8 +310,8 @@
 }
 
 .password-toggle:hover {
-    color: #050A30;
-    background: #f3f4f6;
+    color: #161B54;
+    background: #FFFFFF;
 }
 
 .password-toggle:focus {
@@ -329,7 +325,7 @@
 
 .strength-bar {
     height: 5px;
-    background: #e5e7eb;
+    background: #FFFFFF;
     border-radius: 3px;
     overflow: hidden;
     margin-bottom: 6px;
@@ -342,10 +338,10 @@
     border-radius: 3px;
 }
 
-.strength-fill.weak { width: 25%; background: #D32F2F; }
-.strength-fill.fair { width: 50%; background: #f59e0b; }
-.strength-fill.good { width: 75%; background: #3b82f6; }
-.strength-fill.strong { width: 100%; background: #10b981; }
+.strength-fill.weak { width: 25%; background: #D4001A; }
+.strength-fill.fair { width: 50%; background: #D4001A; }
+.strength-fill.good { width: 75%; background: #161B54; }
+.strength-fill.strong { width: 100%; background: #161B54; }
 
 .strength-label-row {
     display: flex;
@@ -360,10 +356,10 @@
     letter-spacing: 0.5px;
 }
 
-.strength-label.weak { color: #D32F2F; }
-.strength-label.fair { color: #f59e0b; }
-.strength-label.good { color: #3b82f6; }
-.strength-label.strong { color: #10b981; }
+.strength-label.weak { color: #D4001A; }
+.strength-label.fair { color: #D4001A; }
+.strength-label.good { color: #161B54; }
+.strength-label.strong { color: #161B54; }
 
 /* Requirement checklist */
 .password-checks {
@@ -377,7 +373,7 @@
 
 .password-checks li {
     font-size: 0.78rem;
-    color: #9ca3af;
+    color: #161B54;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -385,7 +381,7 @@
 }
 
 .password-checks li.ok {
-    color: #10b981;
+    color: #161B54;
     font-weight: 600;
 }
 
@@ -404,8 +400,8 @@
     gap: 6px;
 }
 
-.password-match.ok { color: #10b981; }
-.password-match.bad { color: #D32F2F; }
+.password-match.ok { color: #161B54; }
+.password-match.bad { color: #D4001A; }
 
 /* Disabled button look */
 .btn-register:disabled {

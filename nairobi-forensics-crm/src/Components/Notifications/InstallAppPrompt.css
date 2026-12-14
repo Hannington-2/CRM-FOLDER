@@ -18,11 +18,11 @@
 }
 
 .nf-install-inner {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 12px;
     padding: 14px 14px 12px;
-    box-shadow: 0 10px 40px rgba(5, 10, 48, 0.22);
-    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 40px rgba(22, 27, 84, 0.22);
+    border: 1px solid #FFFFFF;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -34,7 +34,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+    background: #161B54;
     border-radius: 12px 12px 0 0;
 }
 
@@ -49,8 +49,8 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -67,14 +67,14 @@
     margin: 0;
     font-size: 0.85rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     line-height: 1.2;
 }
 
 .nf-install-body p {
     margin: 4px 0 0;
     font-size: 0.75rem;
-    color: #6b7280;
+    color: #161B54;
     line-height: 1.45;
 }
 
@@ -101,21 +101,21 @@
 }
 
 .nf-install-btn-solid {
-    background: #10b981;
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
 }
 
 .nf-install-btn-solid:hover {
-    background: #059669;
+    background: #161B54;
 }
 
 .nf-install-btn-ghost {
-    background: #f3f4f6;
-    color: #374151;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 .nf-install-btn-ghost:hover {
-    background: #e5e7eb;
+    background: #FFFFFF;
 }
 
 .nf-install-x {
@@ -124,7 +124,7 @@
     right: 8px;
     background: none;
     border: none;
-    color: #9ca3af;
+    color: #161B54;
     cursor: pointer;
     font-size: 0.75rem;
     padding: 4px;
@@ -137,8 +137,8 @@
 }
 
 .nf-install-x:hover {
-    color: #374151;
-    background: #f3f4f6;
+    color: #161B54;
+    background: #FFFFFF;
 }
 
 @media (max-width: 480px) {

@@ -1,6 +1,6 @@
 // backend/src/scripts/seedAccounts.js
 //
-// ⚠️ RUN THIS ONCE:
+//  RUN THIS ONCE:
 //   node src/scripts/seedAccounts.js
 //
 // This will:
@@ -9,7 +9,7 @@
 //   3. Migrate ALL existing data to the DEMO org (your testing data)
 //   4. Company org starts EMPTY (ready for real production)
 //
-// ⚠️ BACKUP FIRST if you're not sure.
+//  BACKUP FIRST if you're not sure.
 // ============================================================
 
 require('dotenv').config();
@@ -41,12 +41,12 @@ const BCRYPT_ROUNDS = 12;
 
 async function seed() {
     try {
-        console.log('🔌 Connecting to MongoDB...');
+        console.log(' Connecting to MongoDB...');
         await mongoose.connect(process.env.MONGO_URI);
-        console.log('✅ Connected\n');
+        console.log(' Connected\n');
 
         // ===== 1. CREATE ORGANIZATIONS =====
-        console.log('📦 Creating organizations...');
+        console.log(' Creating organizations...');
 
         let demoOrg = await Organization.findOne({ slug: 'demo' });
         if (!demoOrg) {
@@ -56,9 +56,9 @@ async function seed() {
                 type: 'demo',
                 notes: 'Demo environment with sample data'
             });
-            console.log('  ✅ Demo org created');
+            console.log('   Demo org created');
         } else {
-            console.log('  ℹ️  Demo org exists');
+            console.log('  ℹ  Demo org exists');
         }
 
         let companyOrg = await Organization.findOne({ slug: 'nairobi-forensics' });
@@ -69,13 +69,13 @@ async function seed() {
                 type: 'company',
                 notes: 'Real production environment'
             });
-            console.log('  ✅ Company org created');
+            console.log('   Company org created');
         } else {
-            console.log('  ℹ️  Company org exists');
+            console.log('  ℹ  Company org exists');
         }
 
         // ===== 2. CREATE USERS =====
-        console.log('\n👤 Creating users...');
+        console.log('\n Creating users...');
 
         let demoUser = await User.findOne({ email: DEMO_USER.email });
         if (!demoUser) {
@@ -87,15 +87,15 @@ async function seed() {
                 role: 'admin',
                 organization: demoOrg._id
             });
-            console.log('  ✅ Demo user created:', DEMO_USER.email);
+            console.log('   Demo user created:', DEMO_USER.email);
         } else {
             // Make sure existing demo user is linked to demo org
             if (String(demoUser.organization) !== String(demoOrg._id)) {
                 demoUser.organization = demoOrg._id;
                 await demoUser.save();
-                console.log('  ✅ Demo user re-linked to Demo org');
+                console.log('   Demo user re-linked to Demo org');
             } else {
-                console.log('  ℹ️  Demo user exists');
+                console.log('  ℹ  Demo user exists');
             }
         }
 
@@ -109,20 +109,20 @@ async function seed() {
                 role: 'admin',
                 organization: companyOrg._id
             });
-            console.log('  ✅ Company user created:', COMPANY_USER.email);
+            console.log('   Company user created:', COMPANY_USER.email);
         } else {
-            console.log('  ℹ️  Company user exists');
+            console.log('  ℹ  Company user exists');
         }
 
         // ===== 3. MIGRATE EXISTING DATA → DEMO ORG =====
-        console.log('\n📊 Migrating existing data to DEMO org...');
+        console.log('\n Migrating existing data to DEMO org...');
 
         const migrateCollection = async (Model, name) => {
             const result = await Model.updateMany(
                 { $or: [{ organization: { $exists: false } }, { organization: null }] },
                 { $set: { organization: demoOrg._id } }
             );
-            console.log(`  ✅ ${name}: ${result.modifiedCount} docs assigned to Demo org`);
+            console.log(`   ${name}: ${result.modifiedCount} docs assigned to Demo org`);
         };
 
         await migrateCollection(Client, 'Clients');
@@ -133,7 +133,7 @@ async function seed() {
 
         // Also re-assign any records still pointing to the old company org
         // (from the failed first run). This ensures ALL existing data → demo.
-        console.log('\n🔄 Re-assigning all records to Demo org...');
+        console.log('\n Re-assigning all records to Demo org...');
 
         const reassignAll = async (Model, name) => {
             const result = await Model.updateMany(
@@ -141,7 +141,7 @@ async function seed() {
                 { $set: { organization: demoOrg._id } }
             );
             if (result.modifiedCount > 0) {
-                console.log(`  ✅ ${name}: ${result.modifiedCount} docs moved to Demo org`);
+                console.log(`   ${name}: ${result.modifiedCount} docs moved to Demo org`);
             }
         };
 
@@ -152,7 +152,7 @@ async function seed() {
         await reassignAll(CreditNote, 'Credit Notes');
 
         // ===== 4. VERIFY COUNTS =====
-        console.log('\n📊 Current data distribution:');
+        console.log('\n Current data distribution:');
 
         const demoClientCount = await Client.countDocuments({ organization: demoOrg._id });
         const companyClientCount = await Client.countDocuments({ organization: companyOrg._id });
@@ -164,19 +164,19 @@ async function seed() {
 
         // ===== 5. DONE =====
         console.log('\n══════════════════════════════════');
-        console.log('✅ SETUP COMPLETE\n');
-        console.log('🔑 DEMO ACCOUNT (has all your test data):');
+        console.log(' SETUP COMPLETE\n');
+        console.log(' DEMO ACCOUNT (has all your test data):');
         console.log(`   Email: ${DEMO_USER.email}`);
         console.log(`   Password: ${DEMO_USER.password}\n`);
-        console.log('🔑 COMPANY ACCOUNT (starts empty):');
+        console.log(' COMPANY ACCOUNT (starts empty):');
         console.log(`   Email: ${COMPANY_USER.email}`);
         console.log(`   Password: ${COMPANY_USER.password}\n`);
-        console.log('⚠️  Change both passwords after first login!');
+        console.log('  Change both passwords after first login!');
         console.log('══════════════════════════════════\n');
 
         process.exit(0);
     } catch (error) {
-        console.error('\n❌ SETUP FAILED:', error);
+        console.error('\n SETUP FAILED:', error);
         process.exit(1);
     }
 }

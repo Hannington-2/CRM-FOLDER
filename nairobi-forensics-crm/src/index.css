@@ -5,14 +5,14 @@
 }
 
 :root {
-  --brand-navy: #0b153b;
-  --brand-accent: #087454;
-  --brand-accent-hover: #065b43;
-  --brand-red: var(--brand-accent);
-  --brand-danger: #c62828;
-  --page-background: #f4f6fa;
+  --brand-navy: #161B54;
+  --brand-accent: #D4001A;
+  --brand-accent-hover: #161B54;
+  --brand-red: #D4001A;
+  --brand-danger: #D4001A;
+  --page-background: #FFFFFF;
   font-family: 'Montserrat', sans-serif;
-  color: #1f2937;
+  color: #161B54;
   background: var(--page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -34,7 +34,7 @@ body {
   overflow-x: hidden;
   font-family: 'Montserrat', sans-serif;
   background: var(--page-background);
-  color: #1f2937;
+  color: #161B54;
 }
 
 a {
@@ -67,7 +67,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(8, 116, 84, 0.45);
+  outline: 3px solid rgba(22, 27, 84, 0.45);
   outline-offset: 2px;
 }
 
@@ -79,7 +79,7 @@ textarea:focus-visible {
 #root .welcome-btn.primary {
   background-color: var(--brand-accent);
   border-color: var(--brand-accent);
-  color: #fff;
+  color: #FFFFFF;
 }
 
 #root .dashboard-main .btn-primary:hover:not(:disabled),
@@ -92,16 +92,16 @@ textarea:focus-visible {
 }
 
 #root .sidebar .nav-item.active {
-  background: rgba(8, 116, 84, 0.2);
+  background: rgba(212, 0, 26, 0.12);
   border-left-color: var(--brand-accent);
 }
 
 #root .sidebar .user-avatar {
-  background: var(--brand-accent);
+  background: var(--brand-navy);
 }
 
 a:not([class]) {
-  color: var(--brand-accent-hover);
+  color: var(--brand-navy);
   text-underline-offset: 0.2em;
 }
 
@@ -133,9 +133,9 @@ button[aria-label]:not([aria-label=""])::after {
   padding: 7px 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 5px;
-  background: #151a2e;
-  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.24);
-  color: #fff;
+  background: #161B54;
+  box-shadow: 0 5px 16px rgba(22, 27, 84, 0.24);
+  color: #FFFFFF;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.35;

@@ -4,7 +4,7 @@
 .clients-page {
     padding: 30px;
     font-family: 'Montserrat', sans-serif;
-    background: #f9fafb;
+    background: #FFFFFF;
     min-height: calc(100vh - 70px);
     min-width: 0;
 }
@@ -22,18 +22,18 @@
     font-size: 1.8rem;
     font-weight: 700;
     margin: 0 0 5px;
-    color: #111827;
+    color: #161B54;
 }
 
 .page-header p {
-    color: #6b7280;
+    color: #161B54;
     margin: 0;
     font-size: 0.9rem;
 }
 
 .btn-primary {
-    background: #D32F2F;
-    color: #fff;
+    background: #D4001A;
+    color: #FFFFFF;
     border: none;
     padding: 12px 22px;
     border-radius: 8px;
@@ -48,7 +48,7 @@
 }
 
 .btn-primary:hover {
-    background: #b02525;
+    background: #D4001A;
     transform: translateY(-1px);
 }
 
@@ -59,9 +59,9 @@
 }
 
 .btn-secondary {
-    background: #fff;
-    color: #374151;
-    border: 1px solid #d1d5db;
+    background: #FFFFFF;
+    color: #161B54;
+    border: 1px solid #FFFFFF;
     padding: 12px 22px;
     border-radius: 8px;
     font-family: inherit;
@@ -72,7 +72,7 @@
 }
 
 .btn-secondary:hover {
-    background: #f9fafb;
+    background: #FFFFFF;
 }
 
 /* Toolbar */
@@ -91,14 +91,14 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: #FFFFFF;
+    border: 1px solid #FFFFFF;
     padding: 10px 15px;
     border-radius: 8px;
 }
 
 .search-box svg {
-    color: #9ca3af;
+    color: #161B54;
 }
 
 .search-box input {
@@ -108,21 +108,21 @@
     width: 100%;
     font-family: inherit;
     font-size: 0.9rem;
-    color: #374151;
+    color: #161B54;
 }
 
 .result-count {
-    color: #6b7280;
+    color: #161B54;
     font-size: 0.85rem;
     font-weight: 600;
 }
 
 /* Panel */
 .panel {
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(22, 27, 84, 0.04);
     overflow-x: auto;
     min-width: 0;
 }
@@ -130,7 +130,7 @@
 .empty-state {
     padding: 60px 40px;
     text-align: center;
-    color: #9ca3af;
+    color: #161B54;
     font-size: 0.9rem;
     display: flex;
     flex-direction: column;
@@ -143,7 +143,7 @@
 }
 
 .empty-state.error {
-    color: #c62828;
+    color: #D4001A;
 }
 
 /* Table */
@@ -157,19 +157,19 @@
 .data-table th {
     text-align: left;
     padding: 14px 20px;
-    background: #f9fafb;
-    color: #6b7280;
+    background: #FFFFFF;
+    color: #161B54;
     font-weight: 700;
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .data-table td {
     padding: 15px 20px;
-    border-bottom: 1px solid #f9fafb;
-    color: #374151;
+    border-bottom: 1px solid #FFFFFF;
+    color: #161B54;
     vertical-align: middle;
 }
 
@@ -178,7 +178,7 @@
 }
 
 .data-table tr:hover {
-    background: #fafbfc;
+    background: #FFFFFF;
 }
 
 /* Client cell */
@@ -192,8 +192,8 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #050A30, #1a2470);
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -207,7 +207,7 @@
     flex-direction: column;
     gap: 3px;
     font-size: 0.82rem;
-    color: #6b7280;
+    color: #161B54;
 }
 
 .contact-info span {
@@ -218,7 +218,7 @@
 
 .contact-info svg {
     font-size: 0.7rem;
-    color: #9ca3af;
+    color: #161B54;
 }
 
 /* Status badge */
@@ -232,8 +232,8 @@
     letter-spacing: 0.4px;
 }
 
-.status-badge.active { background: #d1fae5; color: #065f46; }
-.status-badge.inactive { background: #f3f4f6; color: #6b7280; }
+.status-badge.active { background: #FFFFFF; color: #161B54; }
+.status-badge.inactive { background: #FFFFFF; color: #161B54; }
 
 /* Actions */
 .actions-cell {
@@ -243,14 +243,14 @@
 }
 
 .icon-btn {
-    background: #f3f4f6;
+    background: #FFFFFF;
     border: none;
     width: 38px;
     height: 38px;
     flex: 0 0 38px;
     border-radius: 6px;
     cursor: pointer;
-    color: #6b7280;
+    color: #161B54;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -265,34 +265,34 @@
 
 /* View button */
 .icon-btn.view:hover:not(:disabled) {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 /* Excel button */
 .icon-btn.excel:hover:not(:disabled) {
-    background: #d1fae5;
-    color: #065f46;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 /* Edit button */
 .icon-btn.edit:hover:not(:disabled) {
-    background: #e0e7ff;
-    color: #4338ca;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 /* Delete button */
 .icon-btn.delete:hover:not(:disabled) {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
 }
 
 /* No code warning */
 .no-code-warning {
     display: inline-block;
     padding: 3px 8px;
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
     border-radius: 4px;
     font-size: 0.7rem;
     font-weight: 700;
@@ -304,8 +304,8 @@
 .client-code-badge {
     display: inline-block;
     padding: 4px 10px;
-    background: #050A30;
-    color: #fff;
+    background: #161B54;
+    color: #FFFFFF;
     border-radius: 4px;
     font-size: 0.7rem;
     font-weight: 700;
@@ -336,11 +336,11 @@
     .data-table td:last-child {
         position: sticky;
         right: 0;
-        background: #fff;
+        background: #FFFFFF;
         z-index: 1;
     }
     .data-table th:last-child {
-        background: #f9fafb;
+        background: #FFFFFF;
         z-index: 2;
     }
     .icon-btn {

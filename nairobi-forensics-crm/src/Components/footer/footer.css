@@ -6,14 +6,14 @@
     left: 0;
     width: 100%;
     z-index: 10; /* Above the hero content and media */
-    /* background: rgba(5, 10, 48, 0.6); Brand Navy with transparency */
+    /* background: rgba(22, 27, 84, 0.6); Brand Navy with transparency */
     backdrop-filter: blur(8px); /* Glass effect */
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 15px 5%;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.85rem;
-    color: #e0e0e0;
+    color: #FFFFFF;
 }
 
 .footer-content {
@@ -49,18 +49,18 @@
 }
 
 .developed-by .icon {
-    color: var(--brand-red, #D32F2F); /* Uses your brand red */
+    color: var(--brand-red, #D4001A); /* Uses your brand red */
 }
 
 .brand-link {
-    color: #ffffff;
+    color: #FFFFFF;
     font-weight: 700;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .brand-link:hover {
-    color: var(--brand-red, #D32F2F);
+    color: var(--brand-red, #D4001A);
     text-decoration: underline;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .contact-links a {
-    color: #ffffff;
+    color: #FFFFFF;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -82,7 +82,7 @@
 }
 
 .contact-links a:hover {
-    color: var(--brand-red, #D32F2F); /* Uses your brand red */
+    color: var(--brand-red, #D4001A); /* Uses your brand red */
 }
 
 /* --- Responsive Mobile Styles --- */

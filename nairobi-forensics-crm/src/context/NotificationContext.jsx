@@ -87,7 +87,7 @@ export const NotificationProvider = ({ children }) => {
         socketRef.current = socket;
 
         const handleNotification = (n) => {
-            console.log('🔔 New notification received:', n);
+            console.log(' New notification received:', n);
             setNotifications(prev => [n, ...prev]);
             setUnreadCount(prev => prev + 1);
             showToast(n);

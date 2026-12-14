@@ -18,8 +18,8 @@ const Footer = () => {
         {/* Right Side: Developer Info */}
         <div className="footer-right">
           <span className="developed-by">
-            <FaCode className="icon" /> Product developed & managed by 
-            <a href="https://vectalogix.com/" target="_blank" rel="noopener noreferrer" className="brand-link">
+            <FaCode className="icon" /> Built by Vectalogix Softwares. Visit us at
+        <a href="https://vectalogix.com/" target="_blank" rel="noopener noreferrer" className="brand-link">
               Vectalogix Softwares
             </a>
           </span>

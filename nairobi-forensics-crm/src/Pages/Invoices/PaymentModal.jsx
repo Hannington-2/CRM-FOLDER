@@ -186,8 +186,8 @@ const PaymentModal = ({ invoice, onClose, onSuccess }) => {
                             <small className="field-hint">
                                 Outstanding: {formatKES(invoice.balance)}
                                 {Number(form.amount) > invoice.balance && (
-                                    <span style={{ color: '#f59e0b', marginLeft: 8 }}>
-                                        ⚠️ Excess will be credited
+                                    <span style={{ color: '#D4001A', marginLeft: 8 }}>
+                                         Excess will be credited
                                     </span>
                                 )}
                             </small>

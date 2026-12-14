@@ -51,8 +51,8 @@ const writeClientBlock = (worksheet, client, payments, receipts, invoiceMap, sta
     worksheet.mergeCells(`A${row}:J${row}`);
     const contactCell = worksheet.getCell(`A${row}`);
     const contactParts = [];
-    if (client.phone) contactParts.push(`📞 ${client.phone}`);
-    if (client.email) contactParts.push(`✉️ ${client.email}`);
+    if (client.phone) contactParts.push(` ${client.phone}`);
+    if (client.email) contactParts.push(` ${client.email}`);
     if (client.kraPin) contactParts.push(`KRA PIN: ${client.kraPin}`);
     contactCell.value = contactParts.join('  |  ');
     contactCell.font = { size: 10, color: { argb: COLORS.muted }, italic: true };
@@ -111,8 +111,8 @@ const writeClientBlock = (worksheet, client, payments, receipts, invoiceMap, sta
     worksheet.mergeCells(`A${row}:J${row}`);
     const statusCell = worksheet.getCell(`A${row}`);
     statusCell.value = balance > 0
-        ? `⚠️  OUTSTANDING — Client still owes KES ${balance.toLocaleString()}`
-        : `✅  PAID IN FULL`;
+        ? `  OUTSTANDING — Client still owes KES ${balance.toLocaleString()}`
+        : `  PAID IN FULL`;
     statusCell.font = { bold: true, size: 10, color: { argb: balance > 0 ? COLORS.red : COLORS.green } };
     statusCell.alignment = { horizontal: 'left', indent: 1 };
     row += 2; // leave a blank row

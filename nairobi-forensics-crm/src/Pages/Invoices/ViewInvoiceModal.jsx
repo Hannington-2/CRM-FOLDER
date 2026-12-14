@@ -62,7 +62,7 @@ const ViewInvoiceModal = ({ invoiceId, onClose, onRefresh }) => {
     };
 
     useEffect(() => {
-        console.log('🔍 ViewInvoiceModal mounted with invoiceId:', invoiceId, '(type:', typeof invoiceId, ')');
+        console.log(' ViewInvoiceModal mounted with invoiceId:', invoiceId, '(type:', typeof invoiceId, ')');
         if (isValidId(invoiceId)) {
             load();
         } else {
@@ -136,7 +136,7 @@ const ViewInvoiceModal = ({ invoiceId, onClose, onRefresh }) => {
                         </button>
                     </div>
                     <div className="modal-body">
-                        <p style={{ textAlign: 'center', padding: '40px', color: '#c62828' }}>
+                        <p style={{ textAlign: 'center', padding: '40px', color: '#D4001A' }}>
                             Invoice could not be loaded. It may have been deleted or the ID is invalid.
                         </p>
                     </div>

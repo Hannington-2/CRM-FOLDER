@@ -4,7 +4,7 @@
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(5, 10, 48, 0.66);
+    background: rgba(22, 27, 84, 0.66);
     backdrop-filter: blur(8px);
     z-index: 200;
     display: flex;
@@ -16,7 +16,7 @@
 }
 
 .modal {
-    background: #fff;
+    background: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.75);
     border-radius: 18px;
     width: 100%;
@@ -24,7 +24,7 @@
     max-height: min(90vh, calc(100dvh - 24px));
     display: flex;
     flex-direction: column;
-    box-shadow: 0 28px 80px rgba(5, 10, 48, 0.28);
+    box-shadow: 0 28px 80px rgba(22, 27, 84, 0.28);
     animation: modalIn 0.25s ease;
 }
 
@@ -39,28 +39,28 @@
     align-items: center;
     padding: 20px 25px;
     flex: 0 0 auto;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .modal-header h2 {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 700;
-    color: #111827;
+    color: #161B54;
 }
 
 .close-btn {
     background: none;
     border: none;
     font-size: 1.1rem;
-    color: #6b7280;
+    color: #161B54;
     cursor: pointer;
     padding: 5px;
     display: flex;
 }
 
 .close-btn:hover {
-    color: #D32F2F;
+    color: #D4001A;
 }
 
 .modal-body {
@@ -80,10 +80,10 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #6b7280;
+    color: #161B54;
     margin: 0 0 15px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #FFFFFF;
 }
 
 .form-row {
@@ -110,28 +110,28 @@
 .form-group label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #374151;
+    color: #161B54;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     padding: 11px 13px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #FFFFFF;
     border-radius: 8px;
     font-family: inherit;
     font-size: 0.9rem;
-    color: #374151;
+    color: #161B54;
     transition: all 0.2s ease;
-    background: #fff;
+    background: #FFFFFF;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #050A30;
-    box-shadow: 0 0 0 3px rgba(5, 10, 48, 0.08);
+    border-color: #161B54;
+    box-shadow: 0 0 0 3px rgba(22, 27, 84, 0.08);
 }
 
 .form-group textarea {
@@ -140,14 +140,14 @@
 }
 
 .modal-error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FFFFFF;
+    color: #D4001A;
     padding: 12px 15px;
     border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 600;
     margin-bottom: 15px;
-    border-left: 4px solid #D32F2F;
+    border-left: 4px solid #D4001A;
 }
 
 .modal-footer {
@@ -155,7 +155,7 @@
     justify-content: flex-end;
     gap: 12px;
     padding-top: 20px;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid #FFFFFF;
     flex: 0 0 auto;
 }
 

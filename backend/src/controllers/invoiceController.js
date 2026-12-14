@@ -36,7 +36,7 @@ exports.getInvoiceById = async (req, res) => {
         const { id } = req.params;
 
         if (!isValidObjectId(id)) {
-            console.warn(`⚠️ getInvoiceById called with invalid ID: "${id}"`);
+            console.warn(` getInvoiceById called with invalid ID: "${id}"`);
             return res.status(400).json({ message: 'Invalid invoice ID' });
         }
 
@@ -62,7 +62,7 @@ exports.createInvoice = async (req, res) => {
         if (idempotencyKey) {
             const existing = await Invoice.findOne({ idempotencyKey });
             if (existing) {
-                console.log(`⚠️ Duplicate invoice blocked (idempotency key)`);
+                console.log(` Duplicate invoice blocked (idempotency key)`);
                 return res.status(409).json({
                     message: `Duplicate invoice detected (${existing.invoiceNumber} was just created).`,
                     duplicate: true,
@@ -87,7 +87,7 @@ exports.createInvoice = async (req, res) => {
         });
 
         if (recentDuplicate) {
-            console.log(`⚠️ Duplicate invoice blocked (fingerprint: ${recentDuplicate.invoiceNumber})`);
+            console.log(` Duplicate invoice blocked (fingerprint: ${recentDuplicate.invoiceNumber})`);
             return res.status(409).json({
                 message: `Duplicate invoice detected (${recentDuplicate.invoiceNumber} was just created).`,
                 duplicate: true,
@@ -126,7 +126,7 @@ exports.createInvoice = async (req, res) => {
             organizationId: req.organization._id,
             userId: null,
             type: 'invoice_created',
-            title: '📄 New Invoice Created',
+            title: 'New Invoice Created',
             message: `${clientDoc.name} — ${invoiceNumber} for KES ${invoice.total.toLocaleString()}`,
             link: '/dashboard/invoices',
             data: {

@@ -4,7 +4,7 @@
 .tour-prompt-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(5, 10, 48, 0.75);
+    background: rgba(22, 27, 84, 0.75);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     display: flex;
@@ -21,13 +21,13 @@
 }
 
 .tour-prompt-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 16px;
     padding: 40px 32px 28px;
     max-width: 590px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 25px 70px rgba(22, 27, 84, 0.35);
     font-family: 'Montserrat', sans-serif;
     position: relative;
     animation: tourSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -39,7 +39,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #050A30 0%, #D32F2F 100%);
+    background: #161B54;
 }
 
 @keyframes tourSlideIn {
@@ -59,7 +59,7 @@
     right: 14px;
     background: none;
     border: none;
-    color: #9ca3af;
+    color: #161B54;
     cursor: pointer;
     font-size: 0.9rem;
     padding: 6px;
@@ -71,41 +71,41 @@
 }
 
 .tour-prompt-close:hover {
-    background: #f3f4f6;
-    color: #111827;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 .tour-prompt-icon {
     width: 70px;
     height: 70px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #050A30 0%, #1a2470 100%);
-    color: #ffffff;
+    background: #161B54;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.9rem;
     margin: 0 auto 20px;
-    box-shadow: 0 10px 25px rgba(5, 10, 48, 0.25);
+    box-shadow: 0 10px 25px rgba(22, 27, 84, 0.25);
 }
 
 .tour-prompt-card h2 {
     font-size: 1.4rem;
     font-weight: 800;
-    color: #111827;
+    color: #161B54;
     margin: 0 0 12px;
     letter-spacing: -0.3px;
 }
 
 .tour-prompt-card p {
     font-size: 0.92rem;
-    color: #6b7280;
+    color: #161B54;
     line-height: 1.6;
     margin: 0 0 24px;
 }
 
 .tour-prompt-card p strong {
-    color: #050A30;
+    color: #161B54;
     font-weight: 700;
 }
 
@@ -131,29 +131,29 @@
 }
 
 .tour-btn-primary {
-    background: #D32F2F;
-    color: #ffffff;
-    box-shadow: 0 6px 16px rgba(211, 47, 47, 0.35);
+    background: #D4001A;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(212, 0, 26, 0.35);
 }
 
 .tour-btn-primary:hover {
-    background: #b02525;
+    background: #D4001A;
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(211, 47, 47, 0.45);
+    box-shadow: 0 8px 20px rgba(212, 0, 26, 0.45);
 }
 
 .tour-btn-secondary {
-    background: #f3f4f6;
-    color: #374151;
+    background: #FFFFFF;
+    color: #161B54;
 }
 
 .tour-btn-secondary:hover {
-    background: #e5e7eb;
+    background: #FFFFFF;
 }
 
 .tour-prompt-note {
     font-size: 0.75rem !important;
-    color: #9ca3af !important;
+    color: #FFFFFF !important;
     font-style: italic;
     margin-bottom: 0 !important;
 }
